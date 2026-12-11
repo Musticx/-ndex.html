@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <title>Merhaba</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      height: 100dvh;
+      overflow: hidden;
+      background: #111;
+      color: #fff;
+    }
+
+    .page {
+      position: fixed;
+      inset: 0;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .page.active {
+      display: flex;
+    }
+
+    /* 1. Sayfa: Giriş Ekranı */
+    #home-page {
+      background-image: linear-gradient(rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.35)),
+        url("https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1200&q=80");
+      background-size: cover;
+      background-position: center;
+    }
+
+    #merhaba-btn {
+      font-family: "Dancing Script", cursive;
+      font-size: clamp(3.5rem, 14vw, 6rem);
+      color: #fff;
+      text-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+      cursor: pointer;
+      padding: 16px 28px;
+      border-radius: 16px;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    #merhaba-btn.holding {
+      transform: scale(0.94);
+      opacity: 0.8;
+    }
+
+    /* 2. Sayfa: Menü ve Ayarlar */
+    #second-page {
+      background: linear-gradient(160deg, #18181b, #09090b);
+      justify-content: flex-end;
+    }
+
+    .bottom-actions {
+      width: 100%;
+      max-width: 360px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 16px;
+      border: none;
+      border-radius: 14px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-home {
+      background: #ffffff;
+      color: #111111;
+    }
+
+    .btn-settings {
+      background: #27272a;
+      color: #ffffff;
+      border: 1px solid #3f3f46;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. Sayfa -->
+  <section id="home-page" class="page active">
+    <div id="merhaba-btn">Merhaba</div>
+  </section>
+
+  <!-- 2. Sayfa -->
+  <section id="second-page" class="page">
+    <div class="bottom-actions">
+      <button id="go-home-btn" class="btn btn-home">🏠 Ana Menü</button>
+      <button id="settings-btn" class="btn btn-settings">⚙️ Ayarlar</button>
+    </div>
+  </section>
+
+  <script>
+    const homePage = document.getElementById("home-page");
+    const secondPage = document.getElementById("second-page");
+    const merhabaBtn = document.getElementById("merhaba-btn");
+    const goHomeBtn = document.getElementById("go-home-btn");
+    const settingsBtn = document.getElementById("settings-btn");
+
+    let holdTimer = null;
+
+    function showPage(pageToShow) {
+      homePage.classList.remove("active");
+      secondPage.classList.remove("active");
+      pageToShow.classList.add("active");
+    }
+
+    function startHold(e) {
+      e.preventDefault();
+      merhabaBtn.classList.add("holding");
+      holdTimer = setTimeout(() => {
+        merhabaBtn.classList.remove("holding");
+        showPage(secondPage);
+      }, 2000);
+    }
+
+    function cancelHold() {
+      merhabaBtn.classList.remove("holding");
+      if (holdTimer) {
+        clearTimeout(holdTimer);
+        holdTimer = null;
+      }
+    }
+
+    // Mobil dokunmatik + masaüstü fare desteği
+    merhabaBtn.addEventListener("touchstart", startHold, { passive: false });
+    merhabaBtn.addEventListener("touchend", cancelHold);
+    merhabaBtn.addEventListener("touchcancel", cancelHold);
+    merhabaBtn.addEventListener("mousedown", startHold);
+    merhabaBtn.addEventListener("mouseup", cancelHold);
+    merhabaBtn.addEventListener("mouseleave", cancelHold);
+    merhabaBtn.addEventListener("contextmenu", (e) => e.preventDefault());
+
+    // Ana Menü butonu -> Giriş ekranına dön
+    goHomeBtn.addEventListener("click", () => {
+      showPage(homePage);
+    });
+
+    // Ayarlar butonu (şimdilik bilgi mesajı)
+    settingsBtn.addEventListener("click", () => {
+      alert("Ayarlar ekranını bir sonraki adımda tasarlayacağız!");
+    });
+  </script>
+</body>
+</html>
