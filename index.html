@@ -3,116 +3,67 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
-  <title>Merhaba</title>
+  <title>Musticx</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&display=swap" rel="stylesheet" />
   <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      -webkit-tap-highlight-color: transparent;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    body { font-family: system-ui, -apple-system, sans-serif; height: 100dvh; overflow: hidden; background: #111; color: #fff; }
+    .page { position: fixed; inset: 0; display: none; flex-direction: column; align-items: center; justify-content: center; padding: 24px; }
+    .page.active { display: flex; }
 
-    body {
-      font-family: system-ui, -apple-system, sans-serif;
-      height: 100dvh;
-      overflow: hidden;
-      background: #111;
-      color: #fff;
-    }
-
-    .page {
-      position: fixed;
-      inset: 0;
-      display: none;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 24px;
-    }
-
-    .page.active {
-      display: flex;
-    }
-
-    /* 1. Sayfa: Giriş Ekranı */
+    /* 1. Sayfa: Giriş */
     #home-page {
-      background-image: linear-gradient(rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.35)),
+      background-image: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)),
         url("https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1200&q=80");
-      background-size: cover;
-      background-position: center;
+      background-size: cover; background-position: center;
     }
+    .ai-top-btn {
+      position: absolute; top: 18px; right: 18px;
+      background: rgba(255,255,255,0.18); backdrop-filter: blur(8px);
+      color: #fff; border: 1px solid rgba(255,255,255,0.35);
+      padding: 8px 14px; border-radius: 20px; font-size: 0.85rem; font-weight: 700; cursor: pointer;
+    }
+    .ai-top-btn:active { transform: scale(0.95); }
 
     #merhaba-btn {
       font-family: "Dancing Script", cursive;
-      font-size: clamp(3.5rem, 14vw, 6rem);
-      color: #fff;
-      text-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
-      user-select: none;
-      -webkit-user-select: none;
-      -webkit-touch-callout: none;
-      cursor: pointer;
-      padding: 16px 28px;
-      border-radius: 16px;
-      transition: transform 0.2s ease, opacity 0.2s ease;
+      font-size: clamp(3.2rem, 13vw, 5.5rem);
+      color: #fff; text-shadow: 0 4px 20px rgba(0,0,0,0.65);
+      user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
+      cursor: pointer; padding: 16px 28px; text-align: center;
+      transition: opacity 0.45s ease, transform 0.35s ease;
     }
+    #merhaba-btn.fade-out { opacity: 0; transform: translateY(6px); }
+    #merhaba-btn.holding { transform: scale(0.93); opacity: 0.75; }
 
-    #merhaba-btn.holding {
-      transform: scale(0.94);
-      opacity: 0.8;
-    }
+    /* 2. Sayfa: Menü */
+    #second-page { background: linear-gradient(160deg, #18181b, #09090b); justify-content: flex-end; }
+    .bottom-actions { width: 100%; max-width: 360px; display: flex; flex-direction: column; gap: 12px; margin-bottom: 12px; }
+    .btn { width: 100%; padding: 16px; border: none; border-radius: 14px; font-size: 1rem; font-weight: 600; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; }
+    .btn-home { background: #fff; color: #111; }
+    .btn-settings { background: #27272a; color: #fff; border: 1px solid #3f3f46; }
+    .btn:active { transform: scale(0.98); }
 
-    /* 2. Sayfa: Menü ve Ayarlar */
-    #second-page {
-      background: linear-gradient(160deg, #18181b, #09090b);
-      justify-content: flex-end;
-    }
-
-    .bottom-actions {
-      width: 100%;
-      max-width: 360px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      margin-bottom: 12px;
-    }
-
-    .btn {
-      width: 100%;
-      padding: 16px;
-      border: none;
-      border-radius: 14px;
-      font-size: 1rem;
-      font-weight: 600;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-    }
-
-    .btn-home {
-      background: #ffffff;
-      color: #111111;
-    }
-
-    .btn-settings {
-      background: #27272a;
-      color: #ffffff;
-      border: 1px solid #3f3f46;
-    }
-
-    .btn:active {
-      transform: scale(0.98);
-    }
+    /* 3. Sayfa: AI & Vikipedi */
+    #ai-page { background: #09090b; justify-content: flex-start; padding-top: 16px; }
+    .ai-header { width: 100%; max-width: 500px; display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+    .back-btn { background: #27272a; color: #fff; border: none; padding: 8px 14px; border-radius: 10px; font-weight: 600; cursor: pointer; }
+    .ai-chat { width: 100%; max-width: 500px; flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; padding-bottom: 12px; }
+    .msg { padding: 12px 14px; border-radius: 14px; font-size: 0.95rem; line-height: 1.45; max-width: 88%; word-wrap: break-word; }
+    .msg.user { align-self: flex-end; background: #2563eb; color: #fff; }
+    .msg.bot { align-self: flex-start; background: #18181b; border: 1px solid #27272a; color: #e4e4e7; }
+    .ai-input-bar { width: 100%; max-width: 500px; display: flex; gap: 8px; padding-top: 8px; }
+    .ai-input-bar input { flex: 1; padding: 12px 14px; border-radius: 12px; border: 1px solid #3f3f46; background: #18181b; color: #fff; font-size: 0.95rem; outline: none; }
+    .ai-input-bar button { padding: 0 18px; border-radius: 12px; border: none; background: #fff; color: #111; font-weight: 700; cursor: pointer; }
   </style>
 </head>
 <body>
 
   <!-- 1. Sayfa -->
   <section id="home-page" class="page active">
+    <button id="open-ai-btn" class="ai-top-btn">✨ AI</button>
     <div id="merhaba-btn">Merhaba</div>
   </section>
 
@@ -124,56 +75,131 @@
     </div>
   </section>
 
+  <!-- 3. Sayfa: AI -->
+  <section id="ai-page" class="page">
+    <div class="ai-header">
+      <button id="ai-back-btn" class="back-btn">← Geri</button>
+      <strong>Musticx AI</strong>
+      <span style="width:52px;"></span>
+    </div>
+    <div id="ai-chat" class="ai-chat">
+      <div class="msg bot">Selam! Matematik işlemi (ör: <b>25 * 4 + 12</b>) veya Vikipedi'de aramak istediğin bir konu yazabilirsin.</div>
+    </div>
+    <div class="ai-input-bar">
+      <input id="ai-input" type="text" placeholder="Matematik veya konu yaz..." />
+      <button id="ai-send-btn">Gönder</button>
+    </div>
+  </section>
+
   <script>
+    const pages = document.querySelectorAll(".page");
     const homePage = document.getElementById("home-page");
     const secondPage = document.getElementById("second-page");
+    const aiPage = document.getElementById("ai-page");
     const merhabaBtn = document.getElementById("merhaba-btn");
-    const goHomeBtn = document.getElementById("go-home-btn");
-    const settingsBtn = document.getElementById("settings-btn");
 
-    let holdTimer = null;
-
-    function showPage(pageToShow) {
-      homePage.classList.remove("active");
-      secondPage.classList.remove("active");
-      pageToShow.classList.add("active");
+    function showPage(target) {
+      pages.forEach(p => p.classList.remove("active"));
+      target.classList.add("active");
     }
 
+    // 20 Yüksek Nüfuslu Ülke Dillerinde Merhaba (Türkçe ve Rusça dahil)
+    const greetings = [
+      "Merhaba", "Привет", "Hello", "你好", "नमस्ते",
+      "Hola", "Halo", "سلام", "Olá", "হ্যালো",
+      "こんにちは", "ሰላም", "Kumusta", "مرحبا", "Xin chào",
+      "Bonjour", "Hallo", "สวัสดี", "Jambo", "Cześć"
+    ];
+    let gIndex = 0;
+    setInterval(() => {
+      if (!homePage.classList.contains("active")) return;
+      merhabaBtn.classList.add("fade-out");
+      setTimeout(() => {
+        gIndex = (gIndex + 1) % greetings.length;
+        merhabaBtn.textContent = greetings[gIndex];
+        merhabaBtn.classList.remove("fade-out");
+      }, 450);
+    }, 2000);
+
+    // 1.5 Saniye Uzun Basma
+    let holdTimer = null;
     function startHold(e) {
       e.preventDefault();
       merhabaBtn.classList.add("holding");
       holdTimer = setTimeout(() => {
         merhabaBtn.classList.remove("holding");
         showPage(secondPage);
-      }, 2000);
+      }, 1500);
     }
-
     function cancelHold() {
       merhabaBtn.classList.remove("holding");
-      if (holdTimer) {
-        clearTimeout(holdTimer);
-        holdTimer = null;
-      }
+      if (holdTimer) { clearTimeout(holdTimer); holdTimer = null; }
     }
-
-    // Mobil dokunmatik + masaüstü fare desteği
     merhabaBtn.addEventListener("touchstart", startHold, { passive: false });
     merhabaBtn.addEventListener("touchend", cancelHold);
     merhabaBtn.addEventListener("touchcancel", cancelHold);
     merhabaBtn.addEventListener("mousedown", startHold);
     merhabaBtn.addEventListener("mouseup", cancelHold);
     merhabaBtn.addEventListener("mouseleave", cancelHold);
-    merhabaBtn.addEventListener("contextmenu", (e) => e.preventDefault());
+    merhabaBtn.addEventListener("contextmenu", e => e.preventDefault());
 
-    // Ana Menü butonu -> Giriş ekranına dön
-    goHomeBtn.addEventListener("click", () => {
-      showPage(homePage);
-    });
+    // Navigasyon
+    document.getElementById("go-home-btn").addEventListener("click", () => showPage(homePage));
+    document.getElementById("settings-btn").addEventListener("click", () => alert("Musticx Ayarlar yakında!"));
+    document.getElementById("open-ai-btn").addEventListener("click", () => showPage(aiPage));
+    document.getElementById("ai-back-btn").addEventListener("click", () => showPage(homePage));
 
-    // Ayarlar butonu (şimdilik bilgi mesajı)
-    settingsBtn.addEventListener("click", () => {
-      alert("Ayarlar ekranını bir sonraki adımda tasarlayacağız!");
-    });
+    // AI: Matematik + Vikipedi
+    const aiChat = document.getElementById("ai-chat");
+    const aiInput = document.getElementById("ai-input");
+    const aiSendBtn = document.getElementById("ai-send-btn");
+
+    function addMsg(text, sender) {
+      const div = document.createElement("div");
+      div.className = "msg " + sender;
+      div.innerHTML = text;
+      aiChat.appendChild(div);
+      aiChat.scrollTop = aiChat.scrollHeight;
+    }
+
+    async function handleAI() {
+      const q = aiInput.value.trim();
+      if (!q) return;
+      addMsg(q, "user");
+      aiInput.value = "";
+
+      // Matematik kontrolü
+      const mathClean = q.replace(/\^/g, "**").replace(/,/g, ".");
+      if (/^[0-9+\-*/().\s*]+$/.test(mathClean) && /[0-9]/.test(mathClean)) {
+        try {
+          const res = Function('"use strict";return (' + mathClean + ')')();
+          if (typeof res === "number" && isFinite(res)) {
+            addMsg("🧮 Sonuç: <b>" + res + "</b>", "bot");
+            return;
+          }
+        } catch {}
+      }
+
+      // Vikipedi araması
+      addMsg("🔍 Vikipedi'de aranıyor...", "bot");
+      try {
+        const searchUrl = "https://tr.wikipedia.org/w/api.php?action=query&list=search&srsearch=" + encodeURIComponent(q) + "&format=json&origin=*";
+        const sRes = await fetch(searchUrl).then(r => r.json());
+        const first = sRes.query?.search?.[0];
+        if (!first) {
+          aiChat.lastChild.innerHTML = "Vikipedi'de bununla ilgili bir kayıt bulamadım.";
+          return;
+        }
+        const sumUrl = "https://tr.wikipedia.org/api/rest_v1/page/summary/" + encodeURIComponent(first.title);
+        const sumData = await fetch(sumUrl).then(r => r.json());
+        aiChat.lastChild.innerHTML = "<b>" + sumData.title + "</b><br>" + (sumData.extract || "Özet bulunamadı.");
+      } catch {
+        aiChat.lastChild.innerHTML = "Vikipedi'ye bağlanırken bir hata oluştu, internetini kontrol et kanka.";
+      }
+    }
+
+    aiSendBtn.addEventListener("click", handleAI);
+    aiInput.addEventListener("keydown", e => { if (e.key === "Enter") handleAI(); });
   </script>
 </body>
 </html>
