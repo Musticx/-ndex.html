@@ -35,6 +35,10 @@
       overflow: hidden;
     }
 
+    #kapsayici.firtina-mod {
+      background: radial-gradient(circle at 50% 25%, #3b0a1e 0%, #08030e 85%);
+    }
+
     canvas {
       display: block;
       width: 100%;
@@ -60,7 +64,30 @@
     .ust-satir-aksiyon {
       width: 100%;
       display: flex;
-      justify-content: flex-end;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .cevrimici-rozet {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(74, 222, 128, 0.32);
+      font-size: 12px;
+      font-weight: 800;
+      color: #bbf7d0;
+    }
+
+    .canli-nokta {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #22c55e;
+      box-shadow: 0 0 8px #22c55e;
     }
 
     .ayar-ac-btn {
@@ -75,7 +102,7 @@
     }
 
     .ust-alan {
-      width: 72%;
+      width: 76%;
       text-align: center;
       margin-top: -8px;
     }
@@ -145,11 +172,11 @@
       box-shadow: 0 6px 20px rgba(194, 65, 12, 0.45);
     }
 
-    .savas-btn:active, .yan-btn:active, .geri-btn:active, .ok-btn:active, .sec-btn:active, .pencere-btn:active, .ayar-ac-btn:active, .parca-btn:active {
+    .savas-btn:active, .yan-btn:active, .geri-btn:active, .ok-btn:active, .sec-btn:active, .pencere-btn:active, .ayar-ac-btn:active, .parca-btn:active, .yukselt-btn:active, .ayar-menu-btn:active {
       transform: scale(0.96);
     }
 
-    /* Katmanlar: Galeri, Mağaza, Ayarlar */
+    /* Katmanlar: Galeri, Mağaza, Ayarlar ve Ses Alt Sekmesi */
     .katman {
       position: absolute;
       inset: 0;
@@ -161,6 +188,10 @@
       padding: 16px 14px 20px;
       z-index: 30;
       gap: 10px;
+    }
+
+    .katman.alt-sekme {
+      z-index: 35;
     }
 
     .katman-ust {
@@ -185,8 +216,7 @@
       font-weight: 800;
       color: #ff9f43;
     }
-
-    .vitrin-satir {
+        .vitrin-satir {
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -219,13 +249,8 @@
       gap: 5px;
     }
 
-    .gemi-vitrin-kart.secili {
-      border-color: #38bdf8;
-    }
-
-    .gemi-vitrin-kart.kilitli {
-      opacity: 0.88;
-    }
+    .gemi-vitrin-kart.secili { border-color: #38bdf8; }
+    .gemi-vitrin-kart.kilitli { opacity: 0.88; }
 
     #gemiOnizleme {
       width: 96px;
@@ -300,10 +325,7 @@
       cursor: pointer;
     }
 
-    .sec-btn.al {
-      background: #d97706;
-    }
-
+    .sec-btn.al { background: #d97706; }
     .sec-btn:disabled {
       background: #475569;
       color: #cbd5e1;
@@ -337,61 +359,82 @@
       font-size: 11px;
     }
 
-    .filo-hucre.aktif-bakis {
-      border-color: #ff9f43;
-    }
-
+    .filo-hucre.aktif-bakis { border-color: #ff9f43; }
     .filo-hucre.secili {
       border-color: #38bdf8;
       background: rgba(56, 189, 248, 0.14);
     }
+    .filo-hucre.kilitli { opacity: 0.75; }
 
-    .filo-hucre.kilitli {
-      opacity: 0.75;
-    }
+    .filo-no { font-weight: 800; color: #f8fafc; }
+    .filo-alt { font-size: 10px; color: #fbbf24; margin-top: 2px; }
 
-    .filo-no {
-      font-weight: 800;
-      color: #f8fafc;
-    }
-
-    .filo-alt {
-      font-size: 10px;
-      color: #fbbf24;
-      margin-top: 2px;
-    }
-
-    .magaza-orta {
+    /* Mağaza Yükseltme Kartları */
+    .magaza-liste {
       flex: 1;
       display: flex;
       flex-direction: column;
+      gap: 10px;
+      overflow-y: auto;
+      padding-top: 4px;
+    }
+
+    .magaza-kart {
+      background: rgba(30, 41, 59, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.24);
+      border-radius: 15px;
+      padding: 12px 14px;
+      display: flex;
       align-items: center;
-      justify-content: center;
-      text-align: center;
-      gap: 8px;
-      color: #e2e8f0;
+      justify-content: space-between;
+      gap: 10px;
     }
 
-    .magaza-buyuk {
-      font-size: 20px;
+    .magaza-bilgi { display: flex; flex-direction: column; gap: 3px; }
+    .magaza-baslik { font-size: 14px; font-weight: 800; color: #f8fafc; }
+    .magaza-aciklama { font-size: 12px; color: #94a3b8; }
+    .magaza-seviye { font-size: 11px; font-weight: 800; color: #38bdf8; }
+
+    .yukselt-btn {
+      padding: 9px 12px;
+      border-radius: 11px;
+      border: none;
+      background: #d97706;
+      color: #fff;
+      font-size: 12px;
       font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
     }
 
-    .magaza-alt {
-      font-size: 13px;
-      color: #94a3b8;
-      max-width: 280px;
-      line-height: 1.4;
+    .yukselt-btn:disabled {
+      background: #475569;
+      color: #cbd5e1;
+      cursor: not-allowed;
     }
 
-    /* Ayarlar Paneli */
+    /* Ayarlar Ana Sekme & Ses Alt Sekmesi */
     .ayar-govde {
       flex: 1;
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 12px;
       padding-top: 8px;
       overflow-y: auto;
+    }
+
+    .ayar-menu-btn {
+      width: 100%;
+      background: rgba(30, 41, 59, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      border-radius: 16px;
+      padding: 15px 16px;
+      color: #f8fafc;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      text-align: left;
     }
 
     .ayar-kart {
@@ -411,15 +454,8 @@
       gap: 10px;
     }
 
-    .ayar-etiket {
-      font-size: 15px;
-      font-weight: 800;
-    }
-
-    .ayar-aciklama {
-      font-size: 12px;
-      color: #94a3b8;
-    }
+    .ayar-etiket { font-size: 15px; font-weight: 800; }
+    .ayar-aciklama { font-size: 12px; color: #94a3b8; }
 
     .ses-denge-kutu {
       display: flex;
@@ -489,28 +525,35 @@
       color: #fff;
     }
 
-    /* Savaş Üst Bar, Hikaye/Olay Bandı & Pencereler */
+    /* Savaş Üst Bar, Kombo/Tehlike Göstergesi & Hikaye Bandı */
     #savas-ust {
       position: absolute;
       top: 0;
       left: 0;
       width: 100%;
-      padding: 10px 12px;
+      padding: 10px 12px 4px;
       display: flex;
-      justify-content: space-between;
-      align-items: center;
+      flex-direction: column;
+      gap: 6px;
       z-index: 15;
       pointer-events: none;
     }
 
+    .savas-ust-satir {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+    }
+
     .menu-ac-btn {
       pointer-events: auto;
-      padding: 8px 12px;
-      border-radius: 12px;
+      padding: 7px 11px;
+      border-radius: 11px;
       border: 1px solid rgba(255, 255, 255, 0.2);
       background: rgba(15, 23, 42, 0.88);
       color: #fff;
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 800;
       cursor: pointer;
     }
@@ -518,33 +561,73 @@
     .savas-istat {
       display: flex;
       align-items: center;
-      gap: 8px;
-      font-size: 13px;
+      gap: 7px;
+      font-size: 12px;
       font-weight: 800;
-      background: rgba(15, 23, 42, 0.72);
-      padding: 6px 10px;
-      border-radius: 12px;
+      background: rgba(15, 23, 42, 0.78);
+      padding: 6px 9px;
+      border-radius: 11px;
     }
 
-    .savas-altin {
-      color: #fbbf24;
+    .savas-altin { color: #fbbf24; }
+    .savas-kalkan { color: #38bdf8; }
+
+    .savas-durum-cubuklari {
+      display: flex;
+      gap: 8px;
+      width: 100%;
     }
 
-    .savas-kalkan {
-      color: #38bdf8;
+    .mini-bar-kutu {
+      flex: 1;
+      background: rgba(15, 23, 42, 0.76);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      border-radius: 9px;
+      padding: 4px 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .mini-bar-yazi {
+      display: flex;
+      justify-content: space-between;
+      font-size: 10px;
+      font-weight: 800;
+      color: #e2e8f0;
+    }
+
+    .mini-bar-yol {
+      width: 100%;
+      height: 5px;
+      background: rgba(2, 6, 23, 0.9);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .mini-bar-kombo {
+      height: 100%;
+      background: linear-gradient(90deg, #38bdf8, #4ade80);
+      width: 0%;
+    }
+
+    .mini-bar-tehlike {
+      height: 100%;
+      background: linear-gradient(90deg, #f59e0b, #ef4444);
+      width: 0%;
     }
 
     #olay-hikaye-bant {
       position: absolute;
-      top: 56px;
+      top: 82px;
       left: 50%;
       transform: translateX(-50%);
       width: calc(100% - 24px);
       max-width: 440px;
-      background: rgba(15, 23, 42, 0.78);
+      background: rgba(15, 23, 42, 0.76);
       border: 1px solid rgba(148, 163, 184, 0.22);
       border-radius: 12px;
-      padding: 7px 11px;
+      padding: 6px 11px;
       font-size: 12px;
       line-height: 1.35;
       color: #e2e8f0;
@@ -553,17 +636,8 @@
       text-align: center;
     }
 
-    .karakter-etiket {
-      color: #ff9f43;
-      font-weight: 800;
-      margin-right: 4px;
-    }
-
-    .olay-etiket {
-      color: #38bdf8;
-      font-weight: 800;
-      margin-right: 4px;
-    }
+    .karakter-etiket { color: #ff9f43; font-weight: 800; margin-right: 4px; }
+    .olay-etiket { color: #38bdf8; font-weight: 800; margin-right: 4px; }
 
     .overlay-panel {
       position: absolute;
@@ -611,6 +685,10 @@
     <!-- Ana Ekran -->
     <div id="ana-ekran">
       <div class="ust-satir-aksiyon">
+        <div class="cevrimici-rozet">
+          <span class="canli-nokta"></span>
+          <span>Çevrimiçi: <b id="anaCevrimici">1</b></span>
+        </div>
         <button id="ayarAcBtn" class="ayar-ac-btn" type="button">⚙️ Ayarlar</button>
       </div>
 
@@ -629,12 +707,51 @@
       </div>
     </div>
 
-    <!-- Ayarlar Ekranı -->
+    <!-- Ayarlar Ana Ekranı (Yeni Sekme) -->
     <div id="ayar-ekran" class="katman gizli">
       <div class="katman-ust">
         <button id="ayarGeriBtn" class="geri-btn" type="button">← Geri</button>
         <div class="katman-baslik">Ayarlar</div>
         <div style="width: 60px;"></div>
+      </div>
+
+      <div class="ayar-govde">
+        <button id="sesSekmesiAcBtn" class="ayar-menu-btn" type="button">
+          <div>
+            <div class="ayar-etiket">🔊 Ses Ayarları</div>
+            <div class="ayar-aciklama">Müzik Aç/Kapa, Ses Dengesi Ve Parça Seçimi</div>
+          </div>
+          <span style="font-size:18px; font-weight:800; color:#38bdf8;">›</span>
+        </button>
+
+        <div class="ayar-kart">
+          <div class="ayar-satir">
+            <div>
+              <div class="ayar-etiket">Anlık Çevrimiçi Oyuncu</div>
+              <div id="ayarCevrimiciAciklama" class="ayar-aciklama">Aktif Oturum Takibi</div>
+            </div>
+            <div class="cevrimici-rozet" style="margin:0;">
+              <span class="canli-nokta"></span>
+              <b id="ayarCevrimici">1</b>
+            </div>
+          </div>
+        </div>
+
+        <div class="ayar-kart">
+          <div class="ayar-etiket">Oynanış Bilgisi</div>
+          <div class="ayar-aciklama">• Sürüklerken ateş eder, parmağını çekince namlu soğur.</div>
+          <div class="ayar-aciklama">• İlk 10 gemide orta-dengeli, 11–20 arası gemilerde yüksek tempoda nesne düşer.</div>
+          <div class="ayar-aciklama">• Kaçan nesneler Tehlike Barını doldurur ve Sürü Fırtınasını tetikler.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Ses Ayarları Alt Sekmesi (Ses Butonuna Tıklanınca Açılır) -->
+    <div id="ses-ekran" class="katman alt-sekme gizli">
+      <div class="katman-ust">
+        <button id="sesGeriBtn" class="geri-btn" type="button">← Ayarlar</button>
+        <div class="katman-baslik">Ses Ayarları</div>
+        <div style="width: 68px;"></div>
       </div>
 
       <div class="ayar-govde">
@@ -685,21 +802,21 @@
         <div id="vitrinKart" class="gemi-vitrin-kart">
           <canvas id="gemiOnizleme" width="96" height="64"></canvas>
           <div id="vitrinAd" class="gemi-ad">Orion-1</div>
-          <div id="vitrinOzet" class="gemi-ozet">Ücretsiz Başlangıç Gemisi · Dengeli Tek Atış</div>
-          <div id="vitrinOzellik" class="gemi-ozellik-rozet">Özellik: Dengeli Gövde</div>
+          <div id="vitrinOzet" class="gemi-ozet">Ücretsiz Başlangıç Gemisi · Seri Çift Atış</div>
+          <div id="vitrinOzellik" class="gemi-ozellik-rozet">Özellik: Kırılımda +5 Ek Altın</div>
 
           <div class="guc-cubuklari">
             <div class="guc-satir">
               <span>Güç</span>
-              <div class="cubuk-yol"><div id="barGuc" class="cubuk-dolgu" style="width: 24%;"></div></div>
+              <div class="cubuk-yol"><div id="barGuc" class="cubuk-dolgu" style="width: 30%;"></div></div>
             </div>
             <div class="guc-satir">
               <span>Hız</span>
-              <div class="cubuk-yol"><div id="barHiz" class="cubuk-dolgu" style="width: 34%;"></div></div>
+              <div class="cubuk-yol"><div id="barHiz" class="cubuk-dolgu" style="width: 38%;"></div></div>
             </div>
             <div class="guc-satir">
               <span>Yayılım</span>
-              <div class="cubuk-yol"><div id="barYayilim" class="cubuk-dolgu" style="width: 18%;"></div></div>
+              <div class="cubuk-yol"><div id="barYayilim" class="cubuk-dolgu" style="width: 24%;"></div></div>
             </div>
           </div>
 
@@ -711,7 +828,7 @@
 
       <div class="filo-baslik">
         <span>Filo (Altınla Alınır)</span>
-        <span>15+ Üst & Zor Kademe</span>
+        <span>11+ Hızlı · 15+ Üst Kademe</span>
       </div>
       <div id="filoListe" class="filo-liste"></div>
     </div>
@@ -720,24 +837,41 @@
     <div id="magaza-ekran" class="katman gizli">
       <div class="katman-ust">
         <button id="magazaGeriBtn" class="geri-btn" type="button">← Geri</button>
-        <div class="katman-baslik">Mağaza</div>
-        <div style="width: 60px;"></div>
+        <div class="katman-baslik">Mağaza & Yükseltme</div>
+        <div class="bakiye-kutusu altin" style="margin:0; font-size:12px;">🪙 <span id="magazaAltin">0</span></div>
       </div>
-      <div class="magaza-orta">
-        <div class="magaza-buyuk">Ürünler Yakında</div>
-        <div class="magaza-alt">Altın Ekonomisi Ve Yükseltme Altyapısı Hazır; Yeni Donanımlar Eklenecek.</div>
-      </div>
-      <div style="height: 16px;"></div>
+
+      <div id="magazaListe" class="magaza-liste"></div>
     </div>
 
-    <!-- Savaş Üst Bar & Olay/Hikaye Bandı -->
+    <!-- Savaş Üst Bar, Kombo/Tehlike Barları & Hikaye Bandı -->
     <div id="savas-ust" class="gizli">
-      <button id="anaMenuTusu" class="menu-ac-btn" type="button">Ana Menü</button>
-      <div class="savas-istat">
-        <span>Skor: <b id="savasSkor">0</b></span>
-        <span class="savas-altin">🪙 <b id="savasAltin">0</b></span>
-        <span id="savasKalkan" class="savas-kalkan">🛡️0</span>
-        <span id="savasCan">❤️❤️❤️</span>
+      <div class="savas-ust-satir">
+        <button id="anaMenuTusu" class="menu-ac-btn" type="button">Ana Menü</button>
+        <div class="savas-istat">
+          <span>Skor: <b id="savasSkor">0</b></span>
+          <span class="savas-altin">🪙 <b id="savasAltin">0</b></span>
+          <span id="savasKalkan" class="savas-kalkan">🛡️0</span>
+          <span id="savasCan">❤️❤️❤️</span>
+        </div>
+      </div>
+
+      <div class="savas-durum-cubuklari">
+        <div class="mini-bar-kutu">
+          <div class="mini-bar-yazi">
+            <span>Kombo Çarpanı</span>
+            <span id="komboYazi" style="color:#4ade80;">1.0x</span>
+          </div>
+          <div class="mini-bar-yol"><div id="komboBar" class="mini-bar-kombo"></div></div>
+        </div>
+
+        <div class="mini-bar-kutu">
+          <div class="mini-bar-yazi">
+            <span id="tehlikeBaslik">Tehlike Barı</span>
+            <span id="tehlikeYazi" style="color:#f87171;">0 / 5</span>
+          </div>
+          <div class="mini-bar-yol"><div id="tehlikeBar" class="mini-bar-tehlike"></div></div>
+        </div>
       </div>
     </div>
 
@@ -761,29 +895,45 @@
     </div>
   </div>
     <script>
-    // Her gemide `ozelTur` ve `ozelDeger` var: nesne kırıldığında veya savaşta gemiye özel etki üretir.
+    // İsteğe bağlı gerçek zamanlı çevrimiçi sayacı için Firebase Realtime Database kök URL'si
+    // Örnek: "https://senin-proje-default-rtdb.europe-west1.firebasedatabase.app"
+    // Boş bırakılırsa tarayıcı oturumu + açık sekme sayısı (~) güvenli şekilde gösterilir.
+    const CANLI_SAYAC_AYARI = {
+      firebaseRtdbUrl: "",
+      nabizAraligiMs: 25000,
+      zamanAsimiMs: 65000
+    };
+
+    // 20 Gemi: İlk 10 gemi orta-zorlu ve dengeli; 11-20 arası gemiler özelliklerine göre daha hızlı ve zorlu.
     const GEMILER = [
-      { id: 1, ad: "Orion-1", fiyat: 0, guc: 24, hiz: 34, yayilim: 18, mermiSayi: 1, aci: 0, hasar: 1.0, altinCarpani: 1.0, baslangicKalkan: 0, maxKalkan: 0, canYenileSn: 0, cekimYaricap: 110, ozelTur: "altin_kirinti", ozelDeger: 4, ozellikAd: "Kırılımda +4 Ek Altın", renk: "#ea580c", alev: "#ff9f43", not: "Ücretsiz Başlangıç Gemisi · Sürüklerken Tek Atış" },
-      { id: 2, ad: "Vortex-9", fiyat: 300, guc: 32, hiz: 40, yayilim: 34, mermiSayi: 2, aci: 0.14, hasar: 1.25, altinCarpani: 1.08, baslangicKalkan: 1, maxKalkan: 1, canYenileSn: 0, cekimYaricap: 120, ozelTur: "sok_dalgasi", ozelDeger: 0.45, ozellikAd: "1 Kalkan · Kırılımda Şok Darbesi", renk: "#8b5cf6", alev: "#38bdf8", not: "İkili Açılı Atış · 1 Kalkan · 1.08x Altın" },
-      { id: 3, ad: "Solis-2", fiyat: 650, guc: 38, hiz: 48, yayilim: 36, mermiSayi: 2, aci: 0.16, hasar: 1.45, altinCarpani: 1.14, baslangicKalkan: 1, maxKalkan: 1, canYenileSn: 24, cekimYaricap: 130, ozelTur: "can_enerjisi", ozelDeger: 0.08, ozellikAd: "24 Sn Can · Kırılımda Can Doldurma Şansı", renk: "#0ea5e9", alev: "#fde047", not: "Seri İkili Atış · Otomatik Can Yenileme · 1.14x Altın" },
-      { id: 4, ad: "Nebula-X", fiyat: 1100, guc: 44, hiz: 46, yayilim: 48, mermiSayi: 3, aci: 0.22, hasar: 1.6, altinCarpani: 1.2, baslangicKalkan: 1, maxKalkan: 1, canYenileSn: 22, cekimYaricap: 140, ozelTur: "parca_patlama", ozelDeger: 2, ozellikAd: "3'lü Yayılım · Kırılımda Kıvılcım", renk: "#ec4899", alev: "#f472b6", not: "Üçlü Yelpaze Atış · 1.2x Altın Çarpanı" },
-      { id: 5, ad: "Komet-4", fiyat: 1650, guc: 49, hiz: 56, yayilim: 44, mermiSayi: 3, aci: 0.20, hasar: 1.85, altinCarpani: 1.26, baslangicKalkan: 1, maxKalkan: 2, canYenileSn: 20, cekimYaricap: 150, ozelTur: "kalkan_kirinti", ozelDeger: 0.08, ozellikAd: "20 Sn Can · Kırılımda Kalkan Şansı", renk: "#f59e0b", alev: "#fef08a", not: "Hızlı Namlu · 20 Sn Can Doldurma · 1.26x Altın" },
-      { id: 6, ad: "Aegis-V", fiyat: 2300, guc: 54, hiz: 52, yayilim: 56, mermiSayi: 3, aci: 0.26, hasar: 2.05, altinCarpani: 1.32, baslangicKalkan: 2, maxKalkan: 2, canYenileSn: 19, cekimYaricap: 160, ozelTur: "kalkan_kirinti", ozelDeger: 0.11, ozellikAd: "2 Kalkan · Kırılımda Kalkan Dolumu", renk: "#10b981", alev: "#6ee7b7", not: "Çift Kalkan Koruması · 1.32x Altın" },
-      { id: 7, ad: "Pulsar-7", fiyat: 3050, guc: 59, hiz: 62, yayilim: 54, mermiSayi: 3, aci: 0.24, hasar: 2.3, altinCarpani: 1.38, baslangicKalkan: 2, maxKalkan: 2, canYenileSn: 18, cekimYaricap: 170, ozelTur: "sok_dalgasi", ozelDeger: 0.75, ozellikAd: "2 Kalkan · 18 Sn Can · Alan Darbesi", renk: "#6366f1", alev: "#a5b4fc", not: "Seri Darbe · Çift Kalkan · 1.38x Altın" },
-      { id: 8, ad: "Titan-0", fiyat: 3900, guc: 65, hiz: 54, yayilim: 60, mermiSayi: 3, aci: 0.27, hasar: 2.65, altinCarpani: 1.44, baslangicKalkan: 2, maxKalkan: 3, canYenileSn: 17, cekimYaricap: 180, ozelTur: "zirh_parcalama", ozelDeger: 1.35, ozellikAd: "Ağır Hedefe 1.35x Kırılma Hasarı", renk: "#dc2626", alev: "#fca5a5", not: "Zırhlı Hedeflere Yüksek Hasar · 1.44x Altın" },
-      { id: 9, ad: "Zephyr-3", fiyat: 4850, guc: 67, hiz: 68, yayilim: 64, mermiSayi: 4, aci: 0.28, hasar: 2.6, altinCarpani: 1.5, baslangicKalkan: 2, maxKalkan: 3, canYenileSn: 16, cekimYaricap: 190, ozelTur: "altin_kirinti", ozelDeger: 12, ozellikAd: "4'lü Atış · Kırılımda +12 Ek Altın", renk: "#14b8a6", alev: "#5eead4", not: "Dörtlü Seri Hat · Geniş Çekim · 1.5x Altın" },
-      { id: 10, ad: "Nova-8", fiyat: 5900, guc: 71, hiz: 65, yayilim: 70, mermiSayi: 4, aci: 0.30, hasar: 2.9, altinCarpani: 1.56, baslangicKalkan: 3, maxKalkan: 3, canYenileSn: 15, cekimYaricap: 200, ozelTur: "sok_dalgasi", ozelDeger: 1.0, ozellikAd: "3 Kalkan · 15 Sn Can · Plazma Şoku", renk: "#f97316", alev: "#fde047", not: "Üçlü Kalkan · 15 Sn Can Doldurma · 1.56x Altın" },
-      { id: 11, ad: "Hyperion", fiyat: 7050, guc: 75, hiz: 68, yayilim: 72, mermiSayi: 4, aci: 0.31, hasar: 3.2, altinCarpani: 1.62, baslangicKalkan: 3, maxKalkan: 3, canYenileSn: 14, cekimYaricap: 210, ozelTur: "zirh_parcalama", ozelDeger: 1.5, ozellikAd: "3 Kalkan · 1.5x Zırh Kırma", renk: "#a855f7", alev: "#e9d5ff", not: "Plazma Çekirdeği · 3 Kalkan · 1.62x Altın" },
-      { id: 12, ad: "Spectre-6", fiyat: 8300, guc: 78, hiz: 74, yayilim: 75, mermiSayi: 4, aci: 0.32, hasar: 3.45, altinCarpani: 1.68, baslangicKalkan: 3, maxKalkan: 4, canYenileSn: 13, cekimYaricap: 220, ozelTur: "can_enerjisi", ozelDeger: 0.14, ozellikAd: "13 Sn Can · Kırılımda Can Doldurma", renk: "#3b82f6", alev: "#93c5fd", not: "Hızlı Dörtlü Plazma · 1.68x Altın" },
-      { id: 13, ad: "Chronos-1", fiyat: 9650, guc: 81, hiz: 76, yayilim: 78, mermiSayi: 4, aci: 0.33, hasar: 3.75, altinCarpani: 1.75, baslangicKalkan: 3, maxKalkan: 4, canYenileSn: 12, cekimYaricap: 230, ozelTur: "altin_kirinti", ozelDeger: 20, ozellikAd: "12 Sn Can · Kırılımda +20 Ek Altın", renk: "#eab308", alev: "#fef9c3", not: "Yüksek Atış Temposu · 1.75x Altın" },
-      { id: 14, ad: "Valiant-X", fiyat: 11100, guc: 84, hiz: 75, yayilim: 82, mermiSayi: 5, aci: 0.34, hasar: 3.95, altinCarpani: 1.82, baslangicKalkan: 4, maxKalkan: 4, canYenileSn: 11, cekimYaricap: 240, ozelTur: "kalkan_kirinti", ozelDeger: 0.16, ozellikAd: "4 Kalkan · Kırılımda Kalkan Dolumu", renk: "#e11d48", alev: "#fda4af", not: "Beşli Ağır Yayılım · 4 Kalkan · 1.82x Altın" },
-      // 15. gemi dahil yüksek değer ve üst kademe (birbirleriyle dengeli)
-      { id: 15, ad: "Eclipse-5", fiyat: 14500, guc: 89, hiz: 82, yayilim: 86, mermiSayi: 5, aci: 0.35, hasar: 4.5, altinCarpani: 1.95, baslangicKalkan: 4, maxKalkan: 5, canYenileSn: 10, cekimYaricap: 260, ozelTur: "sok_dalgasi", ozelDeger: 1.4, ozellikAd: "Üst · 4 Kalkan · 10 Sn Can · Şok", renk: "#7c3aed", alev: "#c4b5fd", not: "Üst Kademe · 5'li Güçlü Plazma · 1.95x Altın" },
-      { id: 16, ad: "Odin-9", fiyat: 18500, guc: 92, hiz: 84, yayilim: 88, mermiSayi: 5, aci: 0.36, hasar: 4.9, altinCarpani: 2.05, baslangicKalkan: 5, maxKalkan: 5, canYenileSn: 9, cekimYaricap: 275, ozelTur: "zirh_parcalama", ozelDeger: 1.75, ozellikAd: "Üst · 5 Kalkan · 9 Sn Can · Zırh Kırma", renk: "#0284c7", alev: "#7dd3fc", not: "Üst Kademe · 5 Kalkan Zırhı · 2.05x Altın" },
-      { id: 17, ad: "Astra-7", fiyat: 23000, guc: 94, hiz: 88, yayilim: 91, mermiSayi: 5, aci: 0.37, hasar: 5.3, altinCarpani: 2.15, baslangicKalkan: 5, maxKalkan: 6, canYenileSn: 8, cekimYaricap: 290, ozelTur: "can_enerjisi", ozelDeger: 0.2, ozellikAd: "Üst · 5 Kalkan · 8 Sn Can · Can Darbesi", renk: "#059669", alev: "#6ee7b7", not: "Üst Kademe · Seri Beşli Hat · 2.15x Altın" },
-      { id: 18, ad: "Leviathan", fiyat: 28500, guc: 96, hiz: 89, yayilim: 94, mermiSayi: 6, aci: 0.39, hasar: 5.7, altinCarpani: 2.25, baslangicKalkan: 6, maxKalkan: 6, canYenileSn: 7.5, cekimYaricap: 305, ozelTur: "zirh_parcalama", ozelDeger: 2.0, ozellikAd: "Zor · 6'lı Atış · 6 Kalkan · Ağır Kırma", renk: "#be123c", alev: "#fb7185", not: "Zor Kademe · Altılı Ağır Darbe · 2.25x Altın" },
-      { id: 19, ad: "Zenith-0", fiyat: 35000, guc: 98, hiz: 93, yayilim: 97, mermiSayi: 6, aci: 0.41, hasar: 6.2, altinCarpani: 2.38, baslangicKalkan: 6, maxKalkan: 7, canYenileSn: 6.5, cekimYaricap: 325, ozelTur: "sok_dalgasi", ozelDeger: 1.85, ozellikAd: "Zor · 6 Kalkan · 6.5 Sn Can · Şok Fırtınası", renk: "#4f46e5", alev: "#a5b4fc", not: "Zor Kademe · Üst Hız Ve Kalkan · 2.38x Altın" },
-      { id: 20, ad: "Mustikcx-Prime", fiyat: 43000, guc: 100, hiz: 98, yayilim: 100, mermiSayi: 7, aci: 0.44, hasar: 6.8, altinCarpani: 2.5, baslangicKalkan: 7, maxKalkan: 8, canYenileSn: 5.5, cekimYaricap: 350, ozelTur: "zirve_patlama", ozelDeger: 2.2, ozellikAd: "Zirve · 7'li Atış · 7 Kalkan · 5.5 Sn Can", renk: "#eab308", alev: "#ff9f43", not: "Zirve Gemi · 2.5x Altın Çarpanı Ve Tam Güç" }
+      { id: 1, ad: "Orion-1", fiyat: 0, guc: 30, hiz: 38, yayilim: 24, mermiSayi: 2, aci: 0.10, hasar: 1.35, altinCarpani: 1.05, baslangicKalkan: 0, maxKalkan: 1, canYenileSn: 0, cekimYaricap: 125, ozelTur: "altin_kirinti", ozelDeger: 5, ozellikAd: "Kırılımda +5 Ek Altın", renk: "#ea580c", alev: "#ff9f43", not: "Ücretsiz Başlangıç · Orta Tempo · Seri Çift Atış" },
+      { id: 2, ad: "Vortex-9", fiyat: 280, guc: 36, hiz: 44, yayilim: 34, mermiSayi: 2, aci: 0.15, hasar: 1.65, altinCarpani: 1.12, baslangicKalkan: 1, maxKalkan: 1, canYenileSn: 25, cekimYaricap: 135, ozelTur: "sok_dalgasi", ozelDeger: 0.7, ozellikAd: "1 Kalkan · Kırılımda Şok Darbesi", renk: "#8b5cf6", alev: "#38bdf8", not: "İkili Açılı Atış · 1 Kalkan · 1.12x Altın" },
+      { id: 3, ad: "Solis-2", fiyat: 620, guc: 42, hiz: 50, yayilim: 42, mermiSayi: 3, aci: 0.18, hasar: 1.85, altinCarpani: 1.2, baslangicKalkan: 1, maxKalkan: 2, canYenileSn: 22, cekimYaricap: 145, ozelTur: "can_enerjisi", ozelDeger: 0.10, ozellikAd: "3'lü Atış · 22 Sn Can Yenileme", renk: "#0ea5e9", alev: "#fde047", not: "Üçlü Seri Hat · 22 Sn Can Yenileme · 1.2x Altın" },
+      { id: 4, ad: "Nebula-X", fiyat: 1050, guc: 47, hiz: 54, yayilim: 48, mermiSayi: 3, aci: 0.22, hasar: 2.15, altinCarpani: 1.28, baslangicKalkan: 1, maxKalkan: 2, canYenileSn: 20, cekimYaricap: 155, ozelTur: "altin_kirinti", ozelDeger: 10, ozellikAd: "3'lü Yayılım · Kırılımda +10 Altın", renk: "#ec4899", alev: "#f472b6", not: "Geniş Üçlü Atış · Ek Altın Çekirdeği · 1.28x Altın" },
+      { id: 5, ad: "Komet-4", fiyat: 1580, guc: 52, hiz: 60, yayilim: 52, mermiSayi: 3, aci: 0.24, hasar: 2.45, altinCarpani: 1.35, baslangicKalkan: 2, maxKalkan: 2, canYenileSn: 19, cekimYaricap: 165, ozelTur: "kalkan_kirinti", ozelDeger: 0.10, ozellikAd: "2 Kalkan · Kırılımda Kalkan Şansı", renk: "#f59e0b", alev: "#fef08a", not: "Hızlı Namlu · Çift Kalkan · 1.35x Altın" },
+      { id: 6, ad: "Aegis-V", fiyat: 2200, guc: 57, hiz: 62, yayilim: 58, mermiSayi: 4, aci: 0.26, hasar: 2.6, altinCarpani: 1.42, baslangicKalkan: 2, maxKalkan: 3, canYenileSn: 18, cekimYaricap: 175, ozelTur: "kalkan_kirinti", ozelDeger: 0.13, ozellikAd: "4'lü Atış · 2 Kalkan · Kalkan Dolumu", renk: "#10b981", alev: "#6ee7b7", not: "Dörtlü Yelpaze · Kalkan Koruması · 1.42x Altın" },
+      { id: 7, ad: "Pulsar-7", fiyat: 2950, guc: 62, hiz: 66, yayilim: 62, mermiSayi: 4, aci: 0.27, hasar: 2.95, altinCarpani: 1.5, baslangicKalkan: 2, maxKalkan: 3, canYenileSn: 17, cekimYaricap: 185, ozelTur: "sok_dalgasi", ozelDeger: 1.15, ozellikAd: "2 Kalkan · 17 Sn Can · Alan Şoku", renk: "#6366f1", alev: "#a5b4fc", not: "Seri Plazma · Alan Hasarı · 1.5x Altın" },
+      { id: 8, ad: "Titan-0", fiyat: 3800, guc: 67, hiz: 68, yayilim: 65, mermiSayi: 4, aci: 0.28, hasar: 3.35, altinCarpani: 1.58, baslangicKalkan: 3, maxKalkan: 3, canYenileSn: 16, cekimYaricap: 195, ozelTur: "zirh_parcalama", ozelDeger: 1.45, ozellikAd: "3 Kalkan · 1.45x Zırh Kırma", renk: "#dc2626", alev: "#fca5a5", not: "Ağır Zırh Kırıcı · 3 Kalkan · 1.58x Altın" },
+      { id: 9, ad: "Zephyr-3", fiyat: 4750, guc: 71, hiz: 72, yayilim: 69, mermiSayi: 4, aci: 0.29, hasar: 3.65, altinCarpani: 1.66, baslangicKalkan: 3, maxKalkan: 4, canYenileSn: 15, cekimYaricap: 205, ozelTur: "altin_kirinti", ozelDeger: 18, ozellikAd: "3 Kalkan · Kırılımda +18 Altın", renk: "#14b8a6", alev: "#5eead4", not: "Çevik Gövde · Yüksek Altın Akışı · 1.66x Altın" },
+      { id: 10, ad: "Nova-8", fiyat: 5800, guc: 75, hiz: 74, yayilim: 73, mermiSayi: 5, aci: 0.31, hasar: 3.85, altinCarpani: 1.74, baslangicKalkan: 3, maxKalkan: 4, canYenileSn: 14, cekimYaricap: 215, ozelTur: "sok_dalgasi", ozelDeger: 1.5, ozellikAd: "5'li Atış · 3 Kalkan · 14 Sn Can", renk: "#f97316", alev: "#fde047", not: "10. Gemi · Beşli Yayılım · 1.74x Altın" },
+      // 11-20 arası: Özelliklerine göre daha hızlı ve meydan okuyucu tempo
+      { id: 11, ad: "Hyperion", fiyat: 6950, guc: 79, hiz: 76, yayilim: 76, mermiSayi: 5, aci: 0.32, hasar: 4.25, altinCarpani: 1.82, baslangicKalkan: 3, maxKalkan: 4, canYenileSn: 13, cekimYaricap: 225, ozelTur: "zirh_parcalama", ozelDeger: 1.65, ozellikAd: "Hızlı Dalga · 1.65x Zırh Kırma", renk: "#a855f7", alev: "#e9d5ff", not: "Hızlı Tempo · Yüksek Plazma · 1.82x Altın" },
+      { id: 12, ad: "Spectre-6", fiyat: 8200, guc: 82, hiz: 79, yayilim: 79, mermiSayi: 5, aci: 0.33, hasar: 4.6, altinCarpani: 1.9, baslangicKalkan: 4, maxKalkan: 5, canYenileSn: 12, cekimYaricap: 235, ozelTur: "can_enerjisi", ozelDeger: 0.16, ozellikAd: "Hızlı Dalga · 4 Kalkan · 12 Sn Can", renk: "#3b82f6", alev: "#93c5fd", not: "Hızlı Tempo · Dörtlü Kalkan · 1.9x Altın" },
+      { id: 13, ad: "Chronos-1", fiyat: 9550, guc: 85, hiz: 82, yayilim: 82, mermiSayi: 5, aci: 0.34, hasar: 5.0, altinCarpani: 1.98, baslangicKalkan: 4, maxKalkan: 5, canYenileSn: 11, cekimYaricap: 245, ozelTur: "altin_kirinti", ozelDeger: 26, ozellikAd: "Hızlı Dalga · Kırılımda +26 Altın", renk: "#eab308", alev: "#fef9c3", not: "Hızlı Tempo · Zaman Hızı · 1.98x Altın" },
+      { id: 14, ad: "Valiant-X", fiyat: 11000, guc: 88, hiz: 84, yayilim: 85, mermiSayi: 6, aci: 0.35, hasar: 5.25, altinCarpani: 2.06, baslangicKalkan: 4, maxKalkan: 5, canYenileSn: 10.5, cekimYaricap: 255, ozelTur: "kalkan_kirinti", ozelDeger: 0.18, ozellikAd: "Hızlı Dalga · 6'lı Atış · 4 Kalkan", renk: "#e11d48", alev: "#fda4af", not: "Hızlı Tempo · Altılı Yayılım · 2.06x Altın" },
+      { id: 15, ad: "Eclipse-5", fiyat: 14200, guc: 91, hiz: 87, yayilim: 88, mermiSayi: 6, aci: 0.36, hasar: 5.85, altinCarpani: 2.2, baslangicKalkan: 5, maxKalkan: 6, canYenileSn: 9.5, cekimYaricap: 270, ozelTur: "sok_dalgasi", ozelDeger: 1.9, ozellikAd: "Üst Hızlı · 5 Kalkan · Alan Şoku", renk: "#7c3aed", alev: "#c4b5fd", not: "Üst Kademe · Hızlı Akın · 2.2x Altın" },
+      { id: 16, ad: "Odin-9", fiyat: 18000, guc: 93, hiz: 89, yayilim: 90, mermiSayi: 6, aci: 0.37, hasar: 6.35, altinCarpani: 2.32, baslangicKalkan: 5, maxKalkan: 6, canYenileSn: 8.8, cekimYaricap: 285, ozelTur: "zirh_parcalama", ozelDeger: 2.0, ozellikAd: "Üst Hızlı · 5 Kalkan · 2x Zırh Kırma", renk: "#0284c7", alev: "#7dd3fc", not: "Üst Kademe · Zırh Delici · 2.32x Altın" },
+      { id: 17, ad: "Astra-7", fiyat: 22500, guc: 95, hiz: 91, yayilim: 93, mermiSayi: 6, aci: 0.38, hasar: 6.85, altinCarpani: 2.45, baslangicKalkan: 6, maxKalkan: 7, canYenileSn: 8.0, cekimYaricap: 300, ozelTur: "can_enerjisi", ozelDeger: 0.22, ozellikAd: "Üst Hızlı · 6 Kalkan · 8 Sn Can", renk: "#059669", alev: "#6ee7b7", not: "Üst Kademe · Altı Kalkan · 2.45x Altın" },
+      { id: 18, ad: "Leviathan", fiyat: 28000, guc: 97, hiz: 93, yayilim: 95, mermiSayi: 7, aci: 0.40, hasar: 7.3, altinCarpani: 2.6, baslangicKalkan: 6, maxKalkan: 7, canYenileSn: 7.2, cekimYaricap: 315, ozelTur: "zirh_parcalama", ozelDeger: 2.25, ozellikAd: "Zor Hızlı · 7'li Atış · Ağır Kırma", renk: "#be123c", alev: "#fb7185", not: "Zor Kademe · Yedili Darbe · 2.6x Altın" },
+      { id: 19, ad: "Zenith-0", fiyat: 34500, guc: 99, hiz: 96, yayilim: 98, mermiSayi: 7, aci: 0.42, hasar: 7.9, altinCarpani: 2.78, baslangicKalkan: 7, maxKalkan: 8, canYenileSn: 6.4, cekimYaricap: 335, ozelTur: "sok_dalgasi", ozelDeger: 2.3, ozellikAd: "Zor Hızlı · 7 Kalkan · 6.4 Sn Can", renk: "#4f46e5", alev: "#a5b4fc", not: "Zor Kademe · Yüksek Hız · 2.78x Altın" },
+      { id: 20, ad: "Mustikcx-Prime", fiyat: 42000, guc: 100, hiz: 100, yayilim: 100, mermiSayi: 8, aci: 0.45, hasar: 8.6, altinCarpani: 3.0, baslangicKalkan: 8, maxKalkan: 9, canYenileSn: 5.5, cekimYaricap: 360, ozelTur: "zirve_patlama", ozelDeger: 2.6, ozellikAd: "Zirve Hızlı · 8'li Atış · 3x Altın", renk: "#eab308", alev: "#ff9f43", not: "Zirve Gemi · 3x Altın Çarpanı · Tam Güç" }
+    ];
+
+    const YUKSELTMELER = [
+      { id: "hasar", ad: "Plazma Çekirdeği", aciklama: "Tüm gemilerin vuruş hasarını +%12 artırır", maxSeviye: 6, tabanFiyat: 350, artisCarpani: 1.65 },
+      { id: "kalkan", ad: "Ek Zırh Katmanı", aciklama: "Savaşa +1 ek başlangıç kalkanı ile başlarsın", maxSeviye: 4, tabanFiyat: 550, artisCarpani: 1.85 },
+      { id: "altin", ad: "Altın Reaktörü", aciklama: "Kazanılan tüm altınları +%15 artırır", maxSeviye: 6, tabanFiyat: 420, artisCarpani: 1.7 },
+      { id: "cekim", ad: "Kuantum Mıknatıs", aciklama: "Can ve güç kürelerini çok daha uzaktan çeker", maxSeviye: 5, tabanFiyat: 300, artisCarpani: 1.6 }
     ];
 
     const MUZIK_PARCALARI = [
@@ -795,23 +945,25 @@
     ];
 
     const KARAKTER_HIKAYELERI = [
-      { tip: "karakter", etiket: "Kaptan Mara:", metin: "Mustikcx hattı açık. Gemiye dokunup sürükleyerek ateş et, durunca namlu soğur." },
-      { tip: "hikaye", etiket: "Kayıt #04:", metin: "Seçtiğin geminin hızı ve yayılımı arttıkça uzay nesneleri daha hızlı düşer." },
-      { tip: "karakter", etiket: "İzci Leo:", metin: "Yeşil can kürelerini vurma, doğrudan gemiyle yakala; boşa gitmesin." },
-      { tip: "hikaye", etiket: "Kayıt #12:", metin: "Her geminin kırılma özelliği farklıdır; nesneleri kırınca geminin gücü devreye girer." },
-      { tip: "karakter", etiket: "Müh. Zeren:", metin: "Nesneler yere düşerse o tur kazandığın skor ve altının yarısı gider, dikkat!" }
+      { tip: "karakter", etiket: "Kaptan Mara:", metin: "Mustikcx hattı açık. Sürüklerken ateş et; kaçan hedefler Tehlike Barını doldurur!" },
+      { tip: "hikaye", etiket: "Kayıt #04:", metin: "Art arda hedef kırdıkça Kombo Çarpanı 4x seviyesine kadar yükselir." },
+      { tip: "karakter", etiket: "İzci Leo:", metin: "Mavi ve mor güç kürelerini topla; kısa süreli aşırı hız ve çekim kazanırsın." },
+      { tip: "hikaye", etiket: "Kayıt #12:", metin: "Tehlike Barı dolduğunda Sürü Fırtınası başlar; zorlaşır ama 1.5x altın verir!" },
+      { tip: "karakter", etiket: "Müh. Zeren:", metin: "Mağaza sekmesinden tüm filonu kalıcı olarak güçlendirebilirsin." }
     ];
 
     const SAVAS_OLAYLARI = [
       { ad: "Altın Akıntısı", metin: "Kısa süreli ekstra altın bereketi başladı!", sureMs: 6500, altinBonus: 1.5, hizBonus: 1.0 },
-      { ad: "Sakin Rüzgar", metin: "Nesneler daha yumuşak süzülüyor.", sureMs: 6000, altinBonus: 1.0, hizBonus: 0.88 },
-      { ad: "Yoğun Kuşak", metin: "Uzaydan daha fazla taş ve yaratık geliyor.", sureMs: 6500, altinBonus: 1.25, hizBonus: 1.12 }
+      { ad: "Sakin Rüzgar", metin: "Nesneler daha yumuşak süzülüyor.", sureMs: 6000, altinBonus: 1.0, hizBonus: 0.90 },
+      { ad: "Yoğun Kuşak", metin: "Uzaydan daha fazla taş ve yaratık geliyor.", sureMs: 6500, altinBonus: 1.25, hizBonus: 1.10 }
     ];
-          const MAX_CAN = 3;
+        const MAX_CAN = 3;
+    const MAX_TEHLIKE = 5;
 
-    // Tüm gemilerin ortalama hız ve yayılımı (seçili gemiye göre düşüş hızı dengelemesi için)
-    const ORT_HIZ = GEMILER.reduce((acc, g) => acc + g.hiz, 0) / GEMILER.length;
-    const ORT_YAYILIM = GEMILER.reduce((acc, g) => acc + g.yayilim, 0) / GEMILER.length;
+    const ILK_ON_GEMI = GEMILER.slice(0, 10);
+    const ORT_HIZ_ILK10 = ILK_ON_GEMI.reduce((acc, g) => acc + g.hiz, 0) / ILK_ON_GEMI.length;
+    const ORT_YAYILIM_ILK10 = ILK_ON_GEMI.reduce((acc, g) => acc + g.yayilim, 0) / ILK_ON_GEMI.length;
+    const ORT_GUC_ILK10 = ILK_ON_GEMI.reduce((acc, g) => acc + g.guc, 0) / ILK_ON_GEMI.length;
 
     function guvenliSayi(anahtar, varsayilan = 0) {
       const ham = Number(localStorage.getItem(anahtar));
@@ -828,6 +980,16 @@
       return [...varsayilan];
     }
 
+    function guvenliNesne(anahtar, varsayilan) {
+      try {
+        const parsed = JSON.parse(localStorage.getItem(anahtar) || "null");
+        if (parsed && typeof parsed === "object") {
+          return { ...varsayilan, ...parsed };
+        }
+      } catch (_) {}
+      return { ...varsayilan };
+    }
+
     const kapsayici = document.getElementById("kapsayici");
     const canvas = document.getElementById("tuval");
     const ctx = canvas.getContext("2d");
@@ -837,6 +999,7 @@
 
     const anaEkran = document.getElementById("ana-ekran");
     const ayarEkran = document.getElementById("ayar-ekran");
+    const sesEkran = document.getElementById("ses-ekran");
     const galeriEkran = document.getElementById("galeri-ekran");
     const magazaEkran = document.getElementById("magaza-ekran");
     const savasUst = document.getElementById("savas-ust");
@@ -846,13 +1009,25 @@
     const duraklatPencere = document.getElementById("duraklat-pencere");
     const bitisPencere = document.getElementById("bitis-pencere");
 
+    const anaCevrimiciEl = document.getElementById("anaCevrimici");
+    const ayarCevrimiciEl = document.getElementById("ayarCevrimici");
+    const ayarCevrimiciAciklamaEl = document.getElementById("ayarCevrimiciAciklama");
+
     const anaSkorEl = document.getElementById("anaSkor");
     const anaAltinEl = document.getElementById("anaAltin");
     const galeriAltinEl = document.getElementById("galeriAltin");
+    const magazaAltinEl = document.getElementById("magazaAltin");
+    const magazaListeEl = document.getElementById("magazaListe");
+
     const savasSkorEl = document.getElementById("savasSkor");
     const savasAltinEl = document.getElementById("savasAltin");
     const savasKalkanEl = document.getElementById("savasKalkan");
     const savasCanEl = document.getElementById("savasCan");
+    const komboYaziEl = document.getElementById("komboYazi");
+    const komboBarEl = document.getElementById("komboBar");
+    const tehlikeBaslikEl = document.getElementById("tehlikeBaslik");
+    const tehlikeYaziEl = document.getElementById("tehlikeYazi");
+    const tehlikeBarEl = document.getElementById("tehlikeBar");
 
     const vitrinKart = document.getElementById("vitrinKart");
     const vitrinAd = document.getElementById("vitrinAd");
@@ -878,6 +1053,13 @@
     let seciliGemiId = guvenliSayi("mustikcx_secili_gemi", 1);
     if (!sahipOlunanGemiler.includes(seciliGemiId)) seciliGemiId = 1;
 
+    let yukseltmeSeviyeleri = guvenliNesne("mustikcx_yukseltmeler", {
+      hasar: 0,
+      kalkan: 0,
+      altin: 0,
+      cekim: 0
+    });
+
     const kayitliSes = localStorage.getItem("mustikcx_muzik_seviye");
     let ayarlar = {
       muzikAcik: localStorage.getItem("mustikcx_muzik_acik") !== "0",
@@ -886,6 +1068,15 @@
       muzikSeviye: kayitliSes !== null ? Math.min(100, Math.max(0, Number(kayitliSes) || 0)) : 45
     };
     if (ayarlar.seciliMuzik >= MUZIK_PARCALARI.length) ayarlar.seciliMuzik = 0;
+
+    function yukseltmeFiyati(u) {
+      const sv = yukseltmeSeviyeleri[u.id] || 0;
+      return Math.round(u.tabanFiyat * Math.pow(u.artisCarpani, sv));
+    }
+
+    function komboCarpaniGetir() {
+      return Math.min(4.0, 1 + Math.floor(komboSayaci / 4) * 0.5);
+    }
 
     const EkonomiSistemi = {
       gemiSahibiMi(id) {
@@ -906,47 +1097,129 @@
         kayitlariYaz();
         return { ok: true, durum: "alindi" };
       },
+      yukseltmeSatinAl(u) {
+        const sv = yukseltmeSeviyeleri[u.id] || 0;
+        if (sv >= u.maxSeviye) return false;
+        const fiyat = yukseltmeFiyati(u);
+        if (altin < fiyat) return false;
+        altin -= fiyat;
+        yukseltmeSeviyeleri[u.id] = sv + 1;
+        kayitlariYaz();
+        return true;
+      },
       ekstraAltinVer(miktar) {
         if (miktar <= 0) return;
-        turAltin += miktar;
-        altin += miktar;
+        const altinYukseltme = 1 + (yukseltmeSeviyeleri.altin || 0) * 0.15;
+        const net = Math.max(1, Math.round(miktar * altinYukseltme));
+        altin += net;
         savasAltinEl.textContent = altin.toLocaleString("tr-TR");
         kayitlariYaz();
       },
-      odulVer(bazSkor, aktifOlay = null) {
+      odulVer(bazSkor, aktifOlay = null, firtinaAktif = false) {
         const g = aktifGemiyiGetir();
-        turSkor += bazSkor;
-        toplamSkor += bazSkor;
+        const komboCarpani = komboCarpaniGetir();
+        const kazanilanSkor = Math.round(bazSkor * komboCarpani);
+
+        turSkor += kazanilanSkor;
+        toplamSkor += kazanilanSkor;
 
         const olayCarpani = aktifOlay ? aktifOlay.altinBonus : 1;
-        const kazanilanAltin = Math.max(2, Math.round(bazSkor * 0.85 * g.altinCarpani * olayCarpani));
+        const firtinaCarpani = firtinaAktif ? 1.5 : 1;
+        const altinYukseltme = 1 + (yukseltmeSeviyeleri.altin || 0) * 0.15;
+        const kazanilanAltin = Math.max(
+          2,
+          Math.round(bazSkor * 0.85 * g.altinCarpani * komboCarpani * olayCarpani * firtinaCarpani * altinYukseltme)
+        );
 
-        turAltin += kazanilanAltin;
         altin += kazanilanAltin;
-
-        savasSkorEl.textContent = turSkor.toLocaleString("tr-TR");
-        savasAltinEl.textContent = altin.toLocaleString("tr-TR");
-        kayitlariYaz();
-      },
-      nesneKacirildi() {
-        const kayipSkor = Math.floor(turSkor / 2);
-        const kayipAltin = Math.floor(turAltin / 2);
-
-        if (kayipSkor > 0) {
-          turSkor -= kayipSkor;
-          toplamSkor = Math.max(0, toplamSkor - kayipSkor);
-        }
-        if (kayipAltin > 0) {
-          turAltin -= kayipAltin;
-          altin = Math.max(0, altin - kayipAltin);
-        }
 
         savasSkorEl.textContent = turSkor.toLocaleString("tr-TR");
         savasAltinEl.textContent = altin.toLocaleString("tr-TR");
         kayitlariYaz();
       }
     };
-          let sesCtx = null;
+
+    // Çevrimiçi oyuncu sayacı (Firebase Realtime Database varsa gerçek canlı; yoksa aynı tarayıcı sekmeleri)
+    const oturumId = "o_" + Math.random().toString(36).slice(2, 10) + "_" + Date.now().toString(36);
+    const kanal = typeof BroadcastChannel !== "undefined" ? new BroadcastChannel("mustikcx_aktif_oturumlar") : null;
+    const yerelSekmeler = new Map([[oturumId, Date.now()]]);
+
+    function cevrimiciMetinGuncelle(sayi, gercekCanli) {
+      anaCevrimiciEl.textContent = gercekCanli ? String(sayi) : `~${sayi}`;
+      ayarCevrimiciEl.textContent = gercekCanli ? String(sayi) : `~${sayi}`;
+      ayarCevrimiciAciklamaEl.textContent = gercekCanli
+        ? "Canlı Sunucu Nabzı Aktif"
+        : "Yerel Tarayıcı Oturumu (Canlı sunucu URL'si eklenebilir)";
+    }
+
+    function yerelAktifSayisiniHesapla() {
+      const simdi = Date.now();
+      for (const [id, sonGorulme] of yerelSekmeler.entries()) {
+        if (simdi - sonGorulme > 12000) yerelSekmeler.delete(id);
+      }
+      yerelSekmeler.set(oturumId, simdi);
+      if (kanal) {
+        kanal.postMessage({ tip: "nabiz", id: oturumId, zaman: simdi });
+      }
+      cevrimiciMetinGuncelle(Math.max(1, yerelSekmeler.size), false);
+    }
+
+    if (kanal) {
+      kanal.addEventListener("message", (ev) => {
+        const d = ev.data;
+        if (!d || !d.id) return;
+        if (d.tip === "nabiz") {
+          yerelSekmeler.set(d.id, d.zaman || Date.now());
+        } else if (d.tip === "cikis") {
+          yerelSekmeler.delete(d.id);
+        }
+        cevrimiciMetinGuncelle(Math.max(1, yerelSekmeler.size), false);
+      });
+    }
+
+    async function sunucuNabziVeSayim() {
+      const kokUrl = (CANLI_SAYAC_AYARI.firebaseRtdbUrl || "").replace(/\/+$/, "");
+      if (!kokUrl) {
+        yerelAktifSayisiniHesapla();
+        return;
+      }
+      try {
+        const simdi = Date.now();
+        await fetch(`${kokUrl}/mustikcx_aktif/${oturumId}.json`, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ zaman: simdi })
+        });
+        const resp = await fetch(`${kokUrl}/mustikcx_aktif.json`);
+        if (!resp.ok) throw new Error("sayim_okuma_hatasi");
+        const veri = await resp.json();
+        let aktifAdet = 1;
+        if (veri && typeof veri === "object") {
+          aktifAdet = 0;
+          for (const [k, v] of Object.entries(veri)) {
+            const z = v && typeof v.zaman === "number" ? v.zaman : 0;
+            if (simdi - z <= CANLI_SAYAC_AYARI.zamanAsimiMs) {
+              aktifAdet++;
+            } else if (k !== oturumId) {
+              fetch(`${kokUrl}/mustikcx_aktif/${k}.json`, { method: "DELETE" }).catch(() => {});
+            }
+          }
+          if (aktifAdet < 1) aktifAdet = 1;
+        }
+        cevrimiciMetinGuncelle(aktifAdet, true);
+      } catch (_) {
+        yerelAktifSayisiniHesapla();
+      }
+    }
+
+    window.addEventListener("beforeunload", () => {
+      if (kanal) kanal.postMessage({ tip: "cikis", id: oturumId });
+      const kokUrl = (CANLI_SAYAC_AYARI.firebaseRtdbUrl || "").replace(/\/+$/, "");
+      if (kokUrl && navigator.sendBeacon) {
+        navigator.sendBeacon(`${kokUrl}/mustikcx_aktif/${oturumId}.json`, JSON.stringify({ zaman: 0 }));
+      }
+    });
+       let sesCtx = null;
     let muzikZamanlayici = null;
     let akorAdimi = 0;
 
@@ -1032,6 +1305,7 @@
       localStorage.setItem("mustikcx_altin", String(altin));
       localStorage.setItem("mustikcx_sahip_gemiler", JSON.stringify(sahipOlunanGemiler));
       localStorage.setItem("mustikcx_secili_gemi", String(seciliGemiId));
+      localStorage.setItem("mustikcx_yukseltmeler", JSON.stringify(yukseltmeSeviyeleri));
       localStorage.setItem("mustikcx_muzik_acik", ayarlar.muzikAcik ? "1" : "0");
       localStorage.setItem("mustikcx_efekt_acik", ayarlar.efektAcik ? "1" : "0");
       localStorage.setItem("mustikcx_secili_muzik", String(ayarlar.seciliMuzik));
@@ -1042,15 +1316,23 @@
       return GEMILER.find(g => g.id === seciliGemiId) || GEMILER[0];
     }
 
-    function gemiSekliCiz(context, cx, cy, olcek, g, kalkanAktif = false, atesAktif = false) {
+    function gemiSekliCiz(context, cx, cy, olcek, g, kalkanAktif = false, atesAktif = false, overdriveAktif = false) {
       context.save();
       context.translate(cx, cy);
       context.scale(olcek, olcek);
 
+      if (overdriveAktif) {
+        context.beginPath();
+        context.arc(0, 0, 32, 0, Math.PI * 2);
+        context.strokeStyle = "rgba(250, 204, 21, 0.7)";
+        context.lineWidth = 2;
+        context.stroke();
+      }
+
       if (kalkanAktif) {
         context.beginPath();
         context.arc(0, 0, 27, 0, Math.PI * 2);
-        context.strokeStyle = "rgba(56, 189, 248, 0.72)";
+        context.strokeStyle = "rgba(56, 189, 248, 0.75)";
         context.lineWidth = 2.4;
         context.stroke();
       }
@@ -1060,7 +1342,7 @@
       context.moveTo(-6, 15);
       context.lineTo(0, alevBoyu);
       context.lineTo(6, 15);
-      context.fillStyle = g.alev;
+      context.fillStyle = overdriveAktif ? "#fde047" : g.alev;
       context.fill();
 
       context.beginPath();
@@ -1091,6 +1373,7 @@
       anaSkorEl.textContent = toplamSkor.toLocaleString("tr-TR");
       anaAltinEl.textContent = altin.toLocaleString("tr-TR");
       galeriAltinEl.textContent = altin.toLocaleString("tr-TR");
+      magazaAltinEl.textContent = altin.toLocaleString("tr-TR");
 
       if (!EkonomiSistemi.gemiSahibiMi(seciliGemiId)) {
         seciliGemiId = 1;
@@ -1123,7 +1406,7 @@
       }
 
       onizlemeCtx.clearRect(0, 0, onizlemeCanvas.width, onizlemeCanvas.height);
-      gemiSekliCiz(onizlemeCtx, 48, 32, 1.05, g, g.baslangicKalkan > 0, false);
+      gemiSekliCiz(onizlemeCtx, 48, 32, 1.05, g, g.baslangicKalkan > 0, false, false);
 
       filoListe.innerHTML = "";
       GEMILER.forEach((item, idx) => {
@@ -1149,7 +1432,41 @@
       });
     }
 
-    function ayarArayuzunuGuncelle() {
+    function magazaArayuzunuGuncelle() {
+      magazaAltinEl.textContent = altin.toLocaleString("tr-TR");
+      magazaListeEl.innerHTML = "";
+
+      YUKSELTMELER.forEach((u) => {
+        const sv = yukseltmeSeviyeleri[u.id] || 0;
+        const tamamlandi = sv >= u.maxSeviye;
+        const fiyat = yukseltmeFiyati(u);
+
+        const kart = document.createElement("div");
+        kart.className = "magaza-kart";
+        kart.innerHTML = `
+          <div class="magaza-bilgi">
+            <div class="magaza-baslik">${u.ad}</div>
+            <div class="magaza-aciklama">${u.aciklama}</div>
+            <div class="magaza-seviye">Seviye: ${sv} / ${u.maxSeviye}</div>
+          </div>
+          <button class="yukselt-btn" type="button" ${tamamlandi || altin < fiyat ? "disabled" : ""}>
+            ${tamamlandi ? "Tamamlandı" : `🪙 ${fiyat.toLocaleString("tr-TR")}`}
+          </button>
+        `;
+
+        kart.querySelector("button").addEventListener("click", () => {
+          if (EkonomiSistemi.yukseltmeSatinAl(u)) {
+            efektCal(640, 0.12, "sine", 0.025);
+            galeriArayuzunuGuncelle();
+            magazaArayuzunuGuncelle();
+          }
+        });
+
+        magazaListeEl.appendChild(kart);
+      });
+    }
+
+    function sesArayuzunuGuncelle() {
       muzikAcKapatBtn.textContent = ayarlar.muzikAcik ? "Açık" : "Kapalı";
       muzikAcKapatBtn.classList.toggle("kapali", !ayarlar.muzikAcik);
 
@@ -1170,18 +1487,22 @@
           ayarlar.seciliMuzik = idx;
           ayarlar.muzikAcik = true;
           kayitlariYaz();
-          ayarArayuzunuGuncelle();
+          sesArayuzunuGuncelle();
           muzikDongusunuGuncelle();
         });
         muzikListeEl.appendChild(btn);
       });
-      }
-          let w = 0, h = 0;
+  }
+         let w = 0, h = 0;
     let mod = "ana";
     let turSkor = 0;
-    let turAltin = 0;
     let can = MAX_CAN;
     let kalkan = 0;
+    let komboSayaci = 0;
+    let tehlikeSayaci = 0;
+    let firtinaKalanMs = 0;
+    let overdriveKalanMs = 0;
+    let miknatisKalanMs = 0;
     let canYenileSayacMs = 0;
     let atesSayaci = 0;
     let dogumSayaci = 0;
@@ -1206,7 +1527,7 @@
     let nesneler = [];
     let parcaciklar = [];
 
-    const yildizlar = Array.from({ length: 60 }, () => ({
+    const yildizlar = Array.from({ length: 65 }, () => ({
       x: Math.random() * 500,
       y: Math.random() * 900,
       r: Math.random() * 1.7 + 0.5,
@@ -1225,6 +1546,21 @@
       savasAltinEl.textContent = altin.toLocaleString("tr-TR");
       savasKalkanEl.textContent = `🛡️${kalkan}`;
       savasCanEl.textContent = "❤️".repeat(Math.max(0, can));
+
+      const carpan = komboCarpaniGetir();
+      komboYaziEl.textContent = `${carpan.toFixed(1)}x`;
+      const komboYuzde = Math.min(100, ((komboSayaci % 4) / 4) * 100 || (komboSayaci >= 24 ? 100 : 0));
+      komboBarEl.style.width = `${komboSayaci >= 24 ? 100 : komboYuzde}%`;
+
+      if (firtinaKalanMs > 0) {
+        tehlikeBaslikEl.textContent = "Sürü Fırtınası (1.5x)";
+        tehlikeYaziEl.textContent = `${(firtinaKalanMs / 1000).toFixed(1)}s`;
+        tehlikeBarEl.style.width = `${Math.min(100, (firtinaKalanMs / 8000) * 100)}%`;
+      } else {
+        tehlikeBaslikEl.textContent = "Tehlike Barı";
+        tehlikeYaziEl.textContent = `${tehlikeSayaci} / ${MAX_TEHLIKE}`;
+        tehlikeBarEl.style.width = `${Math.min(100, (tehlikeSayaci / MAX_TEHLIKE) * 100)}%`;
+      }
     }
 
     function boyutAyarla() {
@@ -1233,7 +1569,7 @@
       canvas.width = w;
       canvas.height = h;
 
-      const minY = 92;
+      const minY = 116;
       const maxY = Math.max(minY + 40, h - 34);
       gemi.x = Math.min(Math.max(gemi.x || w / 2, 24), w - 24);
       gemi.y = Math.min(Math.max(gemi.y || (h - 90), minY), maxY);
@@ -1244,9 +1580,13 @@
     function turuSifirla() {
       const aktifG = aktifGemiyiGetir();
       turSkor = 0;
-      turAltin = 0;
       can = MAX_CAN;
-      kalkan = aktifG.baslangicKalkan;
+      kalkan = aktifG.baslangicKalkan + (yukseltmeSeviyeleri.kalkan || 0);
+      komboSayaci = 0;
+      tehlikeSayaci = 0;
+      firtinaKalanMs = 0;
+      overdriveKalanMs = 0;
+      miknatisKalanMs = 0;
       canYenileSayacMs = 0;
       atesSayaci = 0;
       dogumSayaci = 0;
@@ -1259,8 +1599,9 @@
       mermiler = [];
       nesneler = [];
       parcaciklar = [];
+      kapsayici.classList.remove("firtina-mod");
       gemi.x = w / 2;
-      gemi.y = Math.max(92, h - 90);
+      gemi.y = Math.max(116, h - 90);
       gemi.hedefX = gemi.x;
       gemi.hedefY = gemi.y;
       ustBarDurumGuncelle();
@@ -1277,6 +1618,7 @@
       if (sifirla) turuSifirla();
       anaEkran.classList.add("gizli");
       ayarEkran.classList.add("gizli");
+      sesEkran.classList.add("gizli");
       galeriEkran.classList.add("gizli");
       magazaEkran.classList.add("gizli");
       duraklatPencere.classList.add("gizli");
@@ -1290,11 +1632,13 @@
     function anaMenuyeDon() {
       mod = "ana";
       gemi.surukleniyor = false;
+      kapsayici.classList.remove("firtina-mod");
       savasUst.classList.add("gizli");
       olayHikayeBant.classList.add("gizli");
       duraklatPencere.classList.add("gizli");
       bitisPencere.classList.add("gizli");
       ayarEkran.classList.add("gizli");
+      sesEkran.classList.add("gizli");
       galeriEkran.classList.add("gizli");
       magazaEkran.classList.add("gizli");
       anaEkran.classList.remove("gizli");
@@ -1316,11 +1660,15 @@
       }
     }
 
-    // Sadece gemi tıklanıp sürüklenirken ateş eder
+    function hasarCarpaniGetir() {
+      return 1 + (yukseltmeSeviyeleri.hasar || 0) * 0.12;
+    }
+
     function atisYap() {
       const g = aktifGemiyiGetir();
       const adet = g.mermiSayi;
       const toplamAci = g.aci;
+      const netHasar = g.hasar * hasarCarpaniGetir();
 
       for (let i = 0; i < adet; i++) {
         const oran = adet === 1 ? 0 : (i / (adet - 1)) - 0.5;
@@ -1328,45 +1676,80 @@
         mermiler.push({
           x: gemi.x,
           y: gemi.y - 22,
-          vx: Math.sin(aci) * 8.4,
-          vy: -Math.cos(aci) * 9.8,
-          hasar: g.hasar,
-          renk: g.alev
+          vx: Math.sin(aci) * 8.6,
+          vy: -Math.cos(aci) * 10.2,
+          hasar: netHasar,
+          renk: overdriveKalanMs > 0 ? "#fde047" : g.alev
         });
       }
-      efektCal(540, 0.038, "triangle", 0.013);
+      efektCal(540, 0.036, "triangle", 0.012);
     }
 
-    // Seçili geminin atış hızı ve yayılımının yarısına göre dengeli düşüş hızı çarpanı
+    // İlk 10 gemide orta-zorlu ve dengeli hız; 11-20 arası gemilerde geminin her özelliğine göre daha hızlı
     function gemiyeGoreDususHiziCarpani(g) {
-      const hizOrani = g.hiz / ORT_HIZ;
-      const yariYayilimOrani = (g.yayilim * 0.5) / (ORT_YAYILIM * 0.5);
-      const birlesik = (hizOrani * 0.65) + (yariYayilimOrani * 0.35);
-      return Math.min(1.65, Math.max(0.68, birlesik));
+      const hizOrani = g.hiz / ORT_HIZ_ILK10;
+      const yariYayilimOrani = (g.yayilim * 0.5) / (ORT_YAYILIM_ILK10 * 0.5);
+      const gucOrani = g.guc / ORT_GUC_ILK10;
+      const ozellikPuani =
+        (g.hasar / 8.6) * 0.25 +
+        (g.mermiSayi / 8) * 0.2 +
+        (g.maxKalkan / 9) * 0.15 +
+        (g.altinCarpani / 3.0) * 0.15;
+
+      if (g.id <= 10) {
+        const ilk10Denge = 0.88 + (hizOrani * 0.14) + (yariYayilimOrani * 0.06) + (gucOrani * 0.06);
+        return Math.min(1.16, Math.max(0.88, ilk10Denge));
+      }
+
+      const ustKademeAdim = (g.id - 10) / 10; // 0.1 -> 1.0
+      const son10Hiz = 1.18 + ustKademeAdim * 0.28 + ozellikPuani * 0.14;
+      return Math.min(1.62, Math.max(1.18, son10Hiz));
     }
 
-    // Seçili gemiye özel ayrı nesne ve güç ölçekleme
+    function sekmeParcasiUret(x, y, adet, hizCarpani) {
+      for (let i = 0; i < adet; i++) {
+        const aci = -Math.PI / 2 + (Math.random() - 0.5) * 1.1;
+        const hiz = (3.4 + Math.random() * 1.6) * Math.min(1.3, hizCarpani);
+        nesneler.push({
+          tur: "sekme_tasi",
+          x: Math.min(Math.max(x, 20), w - 20),
+          y: y - 10,
+          yaricap: 10,
+          vx: Math.cos(aci) * hiz,
+          vy: Math.sin(aci) * hiz,
+          yercekimi: 0.075,
+          salinimFaz: 0,
+          can: 1,
+          maxCan: 1,
+          odul: 22,
+          aci: 0
+        });
+      }
+    }
+
     function uzayNesnesiOlustur() {
       const aktifG = aktifGemiyiGetir();
       const olayHiz = aktifOlay ? aktifOlay.hizBonus : 1;
-      const skorHiz = 1 + Math.min(0.85, toplamSkor / 12000);
+      const firtinaHiz = firtinaKalanMs > 0 ? 1.2 : 1;
+      const skorHiz = 1 + Math.min(0.75, turSkor / 10000);
       const gemiDususCarpani = gemiyeGoreDususHiziCarpani(aktifG);
-      const hizCarpani = skorHiz * olayHiz * gemiDususCarpani;
+      const hizCarpani = skorHiz * olayHiz * firtinaHiz * gemiDususCarpani;
 
-      // Nesne dayanıklılığı seçili geminin hasar ve gücüne göre düzenli ayarlanır
-      const gemiGucOlcegi = Math.max(0.85, aktifG.hasar * (0.7 + aktifG.guc / 140));
+      const gemiGucOlcegi = Math.max(0.95, aktifG.hasar * hasarCarpaniGetir() * (0.72 + aktifG.guc / 145));
       const turKademe = (aktifG.id - 1) % 5;
 
       const r = Math.random();
       let tur = "meteor";
 
-      if (r < 0.08) {
+      if (r < 0.07) {
         tur = "can";
-      } else if (r < 0.14 && aktifG.maxKalkan > 0) {
+      } else if (r < 0.12) {
         tur = "kalkan";
-      } else if (r < 0.34) {
+      } else if (r < 0.17) {
+        tur = Math.random() < 0.55 ? "hiz_kuresi" : "miknatis_kuresi";
+      } else if (r < 0.35) {
         tur = turKademe >= 3 ? "kristal_parca" : "parca";
-      } else if (r < 0.56) {
+      } else if (r < 0.57) {
         tur = turKademe >= 2 ? "plazma_bocegi" : "uzay_bocegi";
       } else if (r < 0.76) {
         tur = "cekirdek";
@@ -1377,32 +1760,35 @@
       }
 
       const ayarTablosu = {
-        can:           { yaricap: 15, hiz: 1.40, canBaz: 1,   odul: 30 },
-        kalkan:        { yaricap: 15, hiz: 1.40, canBaz: 1,   odul: 35 },
-        meteor:        { yaricap: 18, hiz: 1.50, canBaz: 1.4, odul: 18 },
-        parca:         { yaricap: 13, hiz: 2.00, canBaz: 1.1, odul: 24 },
-        kristal_parca: { yaricap: 15, hiz: 2.15, canBaz: 2.0, odul: 45 },
-        uzay_bocegi:   { yaricap: 17, hiz: 1.65, canBaz: 2.4, odul: 42 },
-        plazma_bocegi: { yaricap: 19, hiz: 1.75, canBaz: 3.4, odul: 68 },
-        cekirdek:      { yaricap: 21, hiz: 1.28, canBaz: 4.0, odul: 60 },
-        zirhli_golem:  { yaricap: 26, hiz: 1.05, canBaz: 7.5, odul: 120 },
-        kral_golem:    { yaricap: 29, hiz: 1.00, canBaz: 10.5, odul: 180 },
-        dev_leviathan: { yaricap: 32, hiz: 0.90, canBaz: 14.0, odul: 240 }
+        can:             { yaricap: 15, hiz: 1.45, canBaz: 1,    odul: 30 },
+        kalkan:          { yaricap: 15, hiz: 1.45, canBaz: 1,    odul: 35 },
+        hiz_kuresi:      { yaricap: 15, hiz: 1.50, canBaz: 1,    odul: 40 },
+        miknatis_kuresi: { yaricap: 15, hiz: 1.50, canBaz: 1,    odul: 40 },
+        meteor:          { yaricap: 18, hiz: 1.55, canBaz: 1.45, odul: 18 },
+        parca:           { yaricap: 13, hiz: 2.00, canBaz: 1.15, odul: 24 },
+        kristal_parca:   { yaricap: 15, hiz: 2.15, canBaz: 2.1,  odul: 45 },
+        uzay_bocegi:     { yaricap: 17, hiz: 1.68, canBaz: 2.5,  odul: 42 },
+        plazma_bocegi:   { yaricap: 19, hiz: 1.80, canBaz: 3.5,  odul: 68 },
+        cekirdek:        { yaricap: 21, hiz: 1.32, canBaz: 4.2,  odul: 62 },
+        zirhli_golem:    { yaricap: 26, hiz: 1.10, canBaz: 7.8,  odul: 125 },
+        kral_golem:      { yaricap: 29, hiz: 1.04, canBaz: 11.0, odul: 185 },
+        dev_leviathan:   { yaricap: 32, hiz: 0.95, canBaz: 14.5, odul: 250 }
       };
 
       const cfg = ayarTablosu[tur] || ayarTablosu.meteor;
-      const toplanabilirMi = tur === "can" || tur === "kalkan";
-      const hesaplananCan = toplanabilirMi
+      const gucKuresiMi = tur === "can" || tur === "kalkan" || tur === "hiz_kuresi" || tur === "miknatis_kuresi";
+      const hesaplananCan = gucKuresiMi
         ? 1
-        : Math.max(1, Math.round(cfg.canBaz * gemiGucOlcegi * (0.92 + turKademe * 0.06)));
+        : Math.max(1, Math.round(cfg.canBaz * gemiGucOlcegi * (0.94 + turKademe * 0.06)));
 
       nesneler.push({
         tur,
-        gemiSahibiId: aktifG.id,
         x: Math.random() * Math.max(24, w - cfg.yaricap * 2) + cfg.yaricap,
         y: -cfg.yaricap - 12,
         yaricap: cfg.yaricap,
+        vx: 0,
         vy: cfg.hiz * hizCarpani,
+        yercekimi: 0,
         salinimFaz: Math.random() * Math.PI * 2,
         can: hesaplananCan,
         maxCan: hesaplananCan,
@@ -1410,38 +1796,40 @@
         aci: 0
       });
       }
-          function nesneCiz(n) {
+             function nesneCiz(n) {
       ctx.save();
       ctx.translate(n.x, n.y);
 
-      if (n.tur === "can") {
+      if (n.tur === "can" || n.tur === "kalkan" || n.tur === "hiz_kuresi" || n.tur === "miknatis_kuresi") {
+        const stilMap = {
+          can:             { bg: "#16a34a", stroke: "#bbf7d0", simge: "♥" },
+          kalkan:          { bg: "#0284c7", stroke: "#bae6fd", simge: "🛡️" },
+          hiz_kuresi:      { bg: "#d97706", stroke: "#fef08a", simge: "⚡" },
+          miknatis_kuresi: { bg: "#7c3aed", stroke: "#e9d5ff", simge: "🧲" }
+        };
+        const st = stilMap[n.tur];
         ctx.beginPath();
         ctx.arc(0, 0, n.yaricap, 0, Math.PI * 2);
-        ctx.fillStyle = "#16a34a";
+        ctx.fillStyle = st.bg;
         ctx.fill();
         ctx.lineWidth = 2.5;
-        ctx.strokeStyle = "#bbf7d0";
-        ctx.stroke();
-
-        ctx.fillStyle = "#ffffff";
-        ctx.font = "bold 13px sans-serif";
-        ctx.textAlign = "center";
-        ctx.textBaseline = "middle";
-        ctx.fillText("♥", 0, 1);
-      } else if (n.tur === "kalkan") {
-        ctx.beginPath();
-        ctx.arc(0, 0, n.yaricap, 0, Math.PI * 2);
-        ctx.fillStyle = "#0284c7";
-        ctx.fill();
-        ctx.lineWidth = 2.5;
-        ctx.strokeStyle = "#bae6fd";
+        ctx.strokeStyle = st.stroke;
         ctx.stroke();
 
         ctx.fillStyle = "#ffffff";
         ctx.font = "bold 12px sans-serif";
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
-        ctx.fillText("🛡️", 0, 1);
+        ctx.fillText(st.simge, 0, 1);
+      } else if (n.tur === "sekme_tasi") {
+        ctx.rotate(n.aci * 1.5);
+        ctx.beginPath();
+        ctx.arc(0, 0, n.yaricap, 0, Math.PI * 2);
+        ctx.fillStyle = "#ea580c";
+        ctx.fill();
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = "#fde047";
+        ctx.stroke();
       } else if (n.tur === "uzay_bocegi" || n.tur === "plazma_bocegi") {
         ctx.fillStyle = n.tur === "plazma_bocegi" ? "#9333ea" : "#db2777";
         ctx.beginPath();
@@ -1518,7 +1906,8 @@
 
       ctx.restore();
 
-      if (n.tur !== "can" && n.tur !== "kalkan" && n.maxCan > 2 && n.can < n.maxCan) {
+      const gucKuresiMi = n.tur === "can" || n.tur === "kalkan" || n.tur === "hiz_kuresi" || n.tur === "miknatis_kuresi";
+      if (!gucKuresiMi && n.maxCan > 2 && n.can < n.maxCan) {
         const barW = n.yaricap * 1.7;
         const oran = Math.max(0, n.can / n.maxCan);
         ctx.fillStyle = "rgba(15, 23, 42, 0.85)";
@@ -1528,7 +1917,6 @@
       }
     }
 
-    // Seçili geminin kırılma anında tetiklenen özel etkisi
     function gemiKirilmaOzelliginiTetikle(aktifG, kirilanNesne) {
       if (aktifG.ozelTur === "altin_kirinti") {
         EkonomiSistemi.ekstraAltinVer(aktifG.ozelDeger);
@@ -1538,49 +1926,58 @@
           ustBarDurumGuncelle();
         }
       } else if (aktifG.ozelTur === "kalkan_kirinti") {
-        if (aktifG.maxKalkan > 0 && Math.random() < aktifG.ozelDeger && kalkan < aktifG.maxKalkan) {
+        const maxK = aktifG.maxKalkan + (yukseltmeSeviyeleri.kalkan || 0);
+        if (maxK > 0 && Math.random() < aktifG.ozelDeger && kalkan < maxK) {
           kalkan++;
           ustBarDurumGuncelle();
         }
       } else if (aktifG.ozelTur === "sok_dalgasi" || aktifG.ozelTur === "zirve_patlama") {
         for (let k = nesneler.length - 1; k >= 0; k--) {
           const diger = nesneler[k];
-          if (diger === kirilanNesne || diger.tur === "can" || diger.tur === "kalkan") continue;
-          if (Math.hypot(diger.x - kirilanNesne.x, diger.y - kirilanNesne.y) <= 95) {
-            diger.can -= aktifG.ozelDeger;
+          if (diger === kirilanNesne) continue;
+          if (diger.tur === "can" || diger.tur === "kalkan" || diger.tur === "hiz_kuresi" || diger.tur === "miknatis_kuresi") continue;
+          if (Math.hypot(diger.x - kirilanNesne.x, diger.y - kirilanNesne.y) <= 100) {
+            diger.can -= aktifG.ozelDeger * hasarCarpaniGetir();
             if (diger.can <= 0) {
-              EkonomiSistemi.odulVer(Math.round(diger.odul * 0.6), aktifOlay);
+              EkonomiSistemi.odulVer(Math.round(diger.odul * 0.65), aktifOlay, firtinaKalanMs > 0);
               patlamaEfekti(diger.x, diger.y, aktifG.alev);
               nesneler.splice(k, 1);
             }
           }
         }
         if (aktifG.ozelTur === "zirve_patlama") {
-          EkonomiSistemi.ekstraAltinVer(10);
+          EkonomiSistemi.ekstraAltinVer(12);
         }
       }
     }
 
-    function canKuresiniTopla() {
-      if (can < MAX_CAN) {
-        can++;
-        ustBarDurumGuncelle();
-        efektCal(660, 0.14, "sine", 0.03);
-      } else {
-        EkonomiSistemi.odulVer(35, aktifOlay);
-        efektCal(740, 0.1, "sine", 0.025);
-      }
-    }
-
-    function kalkanKuresiniTopla() {
+    function gucKuresiniTopla(tur) {
       const aktifG = aktifGemiyiGetir();
-      if (aktifG.maxKalkan > 0 && kalkan < aktifG.maxKalkan) {
-        kalkan++;
-        ustBarDurumGuncelle();
-        efektCal(580, 0.14, "sine", 0.03);
-      } else {
-        EkonomiSistemi.odulVer(40, aktifOlay);
+      if (tur === "can") {
+        if (can < MAX_CAN) {
+          can++;
+          efektCal(660, 0.14, "sine", 0.03);
+        } else {
+          EkonomiSistemi.odulVer(40, aktifOlay, firtinaKalanMs > 0);
+        }
+      } else if (tur === "kalkan") {
+        const maxK = aktifG.maxKalkan + (yukseltmeSeviyeleri.kalkan || 0);
+        if (kalkan < Math.max(1, maxK)) {
+          kalkan++;
+          efektCal(580, 0.14, "sine", 0.03);
+        } else {
+          EkonomiSistemi.odulVer(45, aktifOlay, firtinaKalanMs > 0);
+        }
+      } else if (tur === "hiz_kuresi") {
+        overdriveKalanMs = 5500;
+        efektCal(760, 0.15, "triangle", 0.03);
+        bantGoster("olay", "Güçlendirme:", "Aşırı Hız aktif! Namlu iki kat seri ateş ediyor.");
+      } else if (tur === "miknatis_kuresi") {
+        miknatisKalanMs = 7000;
+        efektCal(620, 0.15, "sine", 0.03);
+        bantGoster("olay", "Güçlendirme:", "Kuantum Mıknatıs aktif! Tüm küreler gemiye çekiliyor.");
       }
+      ustBarDurumGuncelle();
     }
 
     function dongu(simdi = performance.now()) {
@@ -1591,13 +1988,14 @@
 
       yildizlar.forEach((y) => {
         if (mod === "savas" || mod === "ana") {
-          y.y += y.hiz * (mod === "savas" ? 1.15 : 0.5);
+          const firtinaHiz = firtinaKalanMs > 0 ? 1.8 : 1;
+          y.y += y.hiz * (mod === "savas" ? 1.15 * firtinaHiz : 0.5);
           if (y.y > h) {
             y.y = 0;
             y.x = Math.random() * w;
           }
         }
-        ctx.fillStyle = "rgba(255,255,255,0.65)";
+        ctx.fillStyle = firtinaKalanMs > 0 ? "rgba(254, 202, 202, 0.72)" : "rgba(255,255,255,0.65)";
         ctx.beginPath();
         ctx.arc(y.x, y.y, y.r, 0, Math.PI * 2);
         ctx.fill();
@@ -1608,6 +2006,17 @@
 
         if (mod === "savas") {
           if (dokunulmazMs > 0) dokunulmazMs = Math.max(0, dokunulmazMs - dtMs);
+          if (overdriveKalanMs > 0) overdriveKalanMs = Math.max(0, overdriveKalanMs - dtMs);
+          if (miknatisKalanMs > 0) miknatisKalanMs = Math.max(0, miknatisKalanMs - dtMs);
+
+          if (firtinaKalanMs > 0) {
+            firtinaKalanMs = Math.max(0, firtinaKalanMs - dtMs);
+            if (firtinaKalanMs === 0) {
+              kapsayici.classList.remove("firtina-mod");
+              bantGoster("karakter", "Kaptan Mara:", "Sürü Fırtınası dindi. Yörünge normale döndü.");
+            }
+            ustBarDurumGuncelle();
+          }
 
           if (aktifG.canYenileSn > 0 && can < MAX_CAN) {
             canYenileSayacMs += dtMs;
@@ -1647,15 +2056,15 @@
             }
           }
 
-          const minY = 92;
+          const minY = 116;
           const maxY = Math.max(minY + 40, h - 34);
           gemi.hedefX = Math.min(Math.max(gemi.hedefX, 24), w - 24);
           gemi.hedefY = Math.min(Math.max(gemi.hedefY, minY), maxY);
           gemi.x += (gemi.hedefX - gemi.x) * 0.28;
           gemi.y += (gemi.hedefY - gemi.y) * 0.28;
 
-          // Gemi tıklanıp sürüklenirken ateş eder; durduğunda ateş etmez
-          const atesAraligi = Math.max(6, 16 - Math.floor(aktifG.hiz / 11));
+          const tabanAtesAraligi = Math.max(6, 15 - Math.floor(aktifG.hiz / 11));
+          const atesAraligi = overdriveKalanMs > 0 ? Math.max(4, Math.floor(tabanAtesAraligi * 0.55)) : tabanAtesAraligi;
           if (gemi.surukleniyor) {
             atesSayaci++;
             if (atesSayaci >= atesAraligi) {
@@ -1676,37 +2085,53 @@
           }
 
           dogumSayaci++;
-          const olayDogumCarpani = aktifOlay && aktifOlay.ad === "Yoğun Kuşak" ? 0.72 : 1;
-          const dogumAraligi = Math.max(22, Math.round((56 - Math.floor(toplamSkor / 1100)) * olayDogumCarpani));
+          const olayDogumCarpani = aktifOlay && aktifOlay.ad === "Yoğun Kuşak" ? 0.78 : 1;
+          const firtinaDogumCarpani = firtinaKalanMs > 0 ? 0.65 : 1;
+          const gemiTempoCarpani = aktifG.id <= 10 ? 1.0 : 0.84;
+          const dogumAraligi = Math.max(
+            18,
+            Math.round((56 - Math.floor(turSkor / 1000)) * olayDogumCarpani * firtinaDogumCarpani * gemiTempoCarpani)
+          );
           if (dogumSayaci >= dogumAraligi) {
             uzayNesnesiOlustur();
             dogumSayaci = 0;
           }
 
+          const cekimMenzili =
+            (aktifG.cekimYaricap + (yukseltmeSeviyeleri.cekim || 0) * 35) * (miknatisKalanMs > 0 ? 2.4 : 1);
+
           for (let i = nesneler.length - 1; i >= 0; i--) {
             const n = nesneler[i];
-            const toplanabilirMi = n.tur === "can" || n.tur === "kalkan";
+            const gucKuresiMi =
+              n.tur === "can" || n.tur === "kalkan" || n.tur === "hiz_kuresi" || n.tur === "miknatis_kuresi";
 
-            if (toplanabilirMi) {
+            if (gucKuresiMi) {
               const dx = gemi.x - n.x;
               const dy = gemi.y - n.y;
               const mesafe = Math.hypot(dx, dy);
-              if (mesafe < aktifG.cekimYaricap && mesafe > 1) {
-                n.x += (dx / mesafe) * 2.1;
-                n.y += (dy / mesafe) * 2.1;
+              if (mesafe < cekimMenzili && mesafe > 1) {
+                const cekimHiz = miknatisKalanMs > 0 ? 3.8 : 2.3;
+                n.x += (dx / mesafe) * cekimHiz;
+                n.y += (dy / mesafe) * cekimHiz;
               }
             }
 
             if (n.tur === "uzay_bocegi" || n.tur === "plazma_bocegi") {
               n.salinimFaz += n.tur === "plazma_bocegi" ? 0.085 : 0.06;
-              n.x += Math.sin(n.salinimFaz) * (n.tur === "plazma_bocegi" ? 2.1 : 1.65);
+              n.x += Math.sin(n.salinimFaz) * (n.tur === "plazma_bocegi" ? 2.15 : 1.65);
               n.x = Math.min(Math.max(n.x, n.yaricap), w - n.yaricap);
+            }
+
+            if (n.tur === "sekme_tasi") {
+              n.x += n.vx;
+              n.vy += n.yercekimi;
+              if (n.x < n.yaricap || n.x > w - n.yaricap) n.vx *= -1;
             }
 
             n.y += n.vy;
             n.aci += 0.03;
 
-            if (!toplanabilirMi) {
+            if (!gucKuresiMi) {
               let kirildi = false;
               for (let j = mermiler.length - 1; j >= 0; j--) {
                 const m = mermiler[j];
@@ -1720,7 +2145,9 @@
                   if (n.can <= 0) {
                     const kirilanKopya = { ...n };
                     nesneler.splice(i, 1);
-                    EkonomiSistemi.odulVer(kirilanKopya.odul, aktifOlay);
+                    komboSayaci++;
+                    EkonomiSistemi.odulVer(kirilanKopya.odul, aktifOlay, firtinaKalanMs > 0);
+                    ustBarDurumGuncelle();
                     patlamaEfekti(kirilanKopya.x, kirilanKopya.y, kirilanKopya.tur === "dev_leviathan" ? "#fbbf24" : "#ff9f43");
                     efektCal(220, 0.09, "sawtooth", 0.02);
                     gemiKirilmaOzelliginiTetikle(aktifG, kirilanKopya);
@@ -1733,14 +2160,8 @@
             }
 
             if (Math.hypot(gemi.x - n.x, gemi.y - n.y) < n.yaricap + 16) {
-              if (n.tur === "can") {
-                canKuresiniTopla();
-                patlamaEfekti(n.x, n.y, "#4ade80");
-                nesneler.splice(i, 1);
-                continue;
-              }
-              if (n.tur === "kalkan") {
-                kalkanKuresiniTopla();
+              if (gucKuresiMi) {
+                gucKuresiniTopla(n.tur);
                 patlamaEfekti(n.x, n.y, "#38bdf8");
                 nesneler.splice(i, 1);
                 continue;
@@ -1749,6 +2170,7 @@
               if (dokunulmazMs <= 0) {
                 nesneler.splice(i, 1);
                 dokunulmazMs = 900;
+                komboSayaci = 0;
 
                 if (kalkan > 0) {
                   kalkan--;
@@ -1763,6 +2185,7 @@
                   if (can <= 0) {
                     mod = "bitis";
                     gemi.surukleniyor = false;
+                    kapsayici.classList.remove("firtina-mod");
                     bitisPencere.classList.remove("gizli");
                     break;
                   }
@@ -1774,11 +2197,33 @@
             }
 
             if (n.y > h + n.yaricap) {
+              const kacirilanTur = n.tur;
+              const kacirilanX = n.x;
               nesneler.splice(i, 1);
-              if (!toplanabilirMi && (turSkor > 0 || turAltin > 0)) {
-                EkonomiSistemi.nesneKacirildi();
-                efektCal(120, 0.16, "sawtooth", 0.024);
-                bantGoster("olay", "Uyarı:", "Nesne yere düştü! Tur kazancının yarısı kaybedildi.");
+
+              if (!gucKuresiMi && kacirilanTur !== "sekme_tasi") {
+                if (komboSayaci > 0) komboSayaci = 0;
+
+                if (
+                  kacirilanTur === "zirhli_golem" ||
+                  kacirilanTur === "kral_golem" ||
+                  kacirilanTur === "dev_leviathan" ||
+                  kacirilanTur === "cekirdek"
+                ) {
+                  sekmeParcasiUret(kacirilanX, h - 8, 2, gemiyeGoreDususHiziCarpani(aktifG));
+                }
+
+                if (firtinaKalanMs <= 0) {
+                  tehlikeSayaci++;
+                  if (tehlikeSayaci >= MAX_TEHLIKE) {
+                    tehlikeSayaci = 0;
+                    firtinaKalanMs = 8000;
+                    kapsayici.classList.add("firtina-mod");
+                    efektCal(180, 0.22, "sawtooth", 0.03);
+                    bantGoster("olay", "Sürü Fırtınası!", "Tehlike Barı doldu! 8 sn boyunca hızlı dalga ve 1.5x altın!");
+                  }
+                }
+                ustBarDurumGuncelle();
               }
             }
           }
@@ -1788,7 +2233,7 @@
         if (dokunulmazMs > 0 && Math.floor(dokunulmazMs / 90) % 2 === 0) {
           ctx.globalAlpha = 0.45;
         }
-        gemiSekliCiz(ctx, gemi.x, gemi.y, 1, aktifG, kalkan > 0, gemi.surukleniyor);
+        gemiSekliCiz(ctx, gemi.x, gemi.y, 1, aktifG, kalkan > 0, gemi.surukleniyor, overdriveKalanMs > 0);
         ctx.restore();
 
         mermiler.forEach((m) => {
@@ -1821,10 +2266,10 @@
       }
 
       requestAnimationFrame(dongu);
-      }
+  }
           document.getElementById("ayarAcBtn").addEventListener("click", () => {
       sesBaglamiHazirla();
-      ayarArayuzunuGuncelle();
+      sunucuNabziVeSayim();
       ayarEkran.classList.remove("gizli");
     });
 
@@ -1832,11 +2277,21 @@
       ayarEkran.classList.add("gizli");
     });
 
+    document.getElementById("sesSekmesiAcBtn").addEventListener("click", () => {
+      sesBaglamiHazirla();
+      sesArayuzunuGuncelle();
+      sesEkran.classList.remove("gizli");
+    });
+
+    document.getElementById("sesGeriBtn").addEventListener("click", () => {
+      sesEkran.classList.add("gizli");
+    });
+
     muzikAcKapatBtn.addEventListener("click", () => {
       sesBaglamiHazirla();
       ayarlar.muzikAcik = !ayarlar.muzikAcik;
       kayitlariYaz();
-      ayarArayuzunuGuncelle();
+      sesArayuzunuGuncelle();
       muzikDongusunuGuncelle();
     });
 
@@ -1847,7 +2302,7 @@
         ayarlar.muzikAcik = true;
       }
       kayitlariYaz();
-      ayarArayuzunuGuncelle();
+      sesArayuzunuGuncelle();
       muzikDongusunuGuncelle();
     });
 
@@ -1855,7 +2310,7 @@
       sesBaglamiHazirla();
       ayarlar.efektAcik = !ayarlar.efektAcik;
       kayitlariYaz();
-      ayarArayuzunuGuncelle();
+      sesArayuzunuGuncelle();
     });
 
     document.getElementById("galeriAcBtn").addEventListener("click", () => {
@@ -1869,11 +2324,13 @@
     });
 
     document.getElementById("magazaAcBtn").addEventListener("click", () => {
+      magazaArayuzunuGuncelle();
       magazaEkran.classList.remove("gizli");
     });
 
     document.getElementById("magazaGeriBtn").addEventListener("click", () => {
       magazaEkran.classList.add("gizli");
+      galeriArayuzunuGuncelle();
     });
 
     document.getElementById("savasBaslatBtn").addEventListener("click", () => savasaGir(true));
@@ -1955,7 +2412,10 @@
 
     boyutAyarla();
     galeriArayuzunuGuncelle();
-    ayarArayuzunuGuncelle();
+    magazaArayuzunuGuncelle();
+    sesArayuzunuGuncelle();
+    sunucuNabziVeSayim();
+    setInterval(sunucuNabziVeSayim, CANLI_SAYAC_AYARI.nabizAraligiMs);
     requestAnimationFrame(dongu);
   </script>
 </body>
